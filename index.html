@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrightWalls Painting | Interior & Exterior House Painters</title>
+<meta name="description" content="Professional home painting, texture and waterproofing services with fixed quotes and a 2-year warranty.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf6f0; --surface:#ffffff; --soft:#f4e6da; --ink:#2a1d17; --muted:#7a6558; --line:#ead9ca;
+  --primary:#c8553d; --primary-dark:#a8412c; --on-primary:#fff; --accent:#f2b44d; --footer:#2a1d17;
+  --radius:22px; --shadow:0 18px 40px -22px rgba(60,30,10,.4);
+}
+[data-theme="sage"]{--bg:#f5f7f1;--surface:#fff;--soft:#e3ebd9;--ink:#1f2b21;--muted:#5f7062;--line:#d8e2cd;--primary:#5b7f5e;--primary-dark:#456447;--accent:#e9c46a;--footer:#1f2b21}
+[data-theme="indigo"]{--bg:#f4f5fb;--surface:#fff;--soft:#e2e5f6;--ink:#161a3a;--muted:#5d6288;--line:#d6dbf0;--primary:#3f4bb8;--primary-dark:#2f3994;--accent:#ffb703;--footer:#161a3a}
+[data-theme="sunny"]{--bg:#fffaf0;--surface:#fff;--soft:#fdecc0;--ink:#2b2410;--muted:#7a6b3e;--line:#f3e0a8;--primary:#e39a0b;--primary-dark:#b97a00;--on-primary:#2b2410;--accent:#2a9d8f;--footer:#2b2410}
+[data-theme="ocean"]{--bg:#f1f8f9;--surface:#fff;--soft:#d9eef1;--ink:#0f2a30;--muted:#51737a;--line:#c9e3e7;--primary:#0e8a9b;--primary-dark:#0a6b79;--accent:#ff8a5b;--footer:#0f2a30}
+[data-theme="rose"]{--bg:#fdf5f6;--surface:#fff;--soft:#f9dfe3;--ink:#331a20;--muted:#85616a;--line:#f2d0d6;--primary:#d6456b;--primary-dark:#b0334f;--accent:#7bc4a4;--footer:#331a20}
+[data-theme="slate"]{--bg:#f3f4f6;--surface:#fff;--soft:#e2e5ea;--ink:#14181f;--muted:#5b6472;--line:#d5d9e0;--primary:#1f2937;--primary-dark:#0b111a;--accent:#f59e0b;--footer:#0f141b}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;transition:background .4s,color .4s;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.12;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.block{padding:76px 0}
+.sec-title{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:10px}
+.sec-sub{color:var(--muted);max-width:560px;margin-bottom:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:1rem;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .2s,background .2s}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--bg)}
+
+/* ===== Header ===== */
+header{position:sticky;top:0;z-index:50;padding:12px 0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:8px 10px 8px 22px;box-shadow:var(--shadow)}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem}
+.logo span{color:var(--primary)}
+nav ul{display:flex;gap:4px}
+nav a{display:block;padding:9px 16px;border-radius:999px;font-weight:500;font-size:.95rem;color:var(--muted)}
+nav a:hover{background:var(--soft);color:var(--ink)}
+.bar .btn{padding:10px 20px;font-size:.92rem}
+#menu,.burger{display:none}
+.burger{width:44px;height:44px;border-radius:50%;background:var(--soft);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger i{display:block;width:18px;height:2px;background:var(--ink);transition:.25s}
+#menu:checked~.burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#menu:checked~.burger i:nth-child(2){opacity:0}
+#menu:checked~.burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ===== Hero ===== */
+.hero{padding:48px 0 70px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,4.3rem);margin-bottom:18px}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:480px;margin-bottom:28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600;font-size:.95rem}
+.ticks li::before{content:"✓";color:var(--primary);margin-right:6px;font-weight:700}
+/* paint-chip fan */
+.fan{position:relative;height:420px}
+.chip{position:absolute;width:190px;border-radius:18px;background:var(--surface);padding:10px 10px 14px;box-shadow:var(--shadow);border:1px solid var(--line);transform-origin:50% 100%;transition:transform .35s}
+.chip b{display:block;height:230px;border-radius:10px}
+.chip span{display:block;margin-top:10px;font-weight:700;font-size:.92rem}
+.chip small{color:var(--muted);font-size:.8rem}
+.c1{left:2%;top:50px;transform:rotate(-12deg)}.c1 b{background:var(--primary)}
+.c2{left:30%;top:20px;transform:rotate(-2deg);z-index:2}.c2 b{background:var(--accent)}
+.c3{left:58%;top:56px;transform:rotate(9deg)}.c3 b{background:var(--ink)}
+.fan:hover .c1{transform:rotate(-17deg) translateX(-10px)}
+.fan:hover .c3{transform:rotate(14deg) translateX(10px)}
+
+/* ===== Stats strip ===== */
+.strip{background:var(--ink);color:var(--bg)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:30px;padding-bottom:30px;text-align:center}
+.strip strong{display:block;font-family:'Fraunces',serif;font-size:1.9rem;color:var(--accent)}
+.strip span{font-size:.9rem;opacity:.8}
+
+/* ===== Services ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .swatch{height:12px}
+.card .in{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:1.35rem}
+.card p{color:var(--muted);font-size:.97rem;flex:1}
+.card a{font-weight:700;color:var(--primary)}
+.card:nth-child(1) .swatch{background:var(--primary)}
+.card:nth-child(2) .swatch{background:var(--accent)}
+.card:nth-child(3) .swatch{background:var(--ink)}
+.card:nth-child(4) .swatch{background:var(--primary-dark)}
+
+/* ===== Process ===== */
+.alt{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{background:var(--surface);border-radius:var(--radius);padding:26px;counter-increment:s;position:relative}
+.step::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--on-primary);font-weight:700;margin-bottom:14px}
+.step h3{font-size:1.15rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.93rem}
+
+/* ===== Why + FAQ ===== */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.why li{display:flex;gap:14px;margin-bottom:20px}
+.why li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--primary);margin-top:9px}
+.why b{display:block}
+.why span{color:var(--muted);font-size:.95rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--primary);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;font-size:.95rem}
+
+/* ===== Quote form ===== */
+.quote{background:var(--primary);color:var(--on-primary)}
+.quote-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.quote h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:12px}
+.quote p{opacity:.9;max-width:420px}
+.contact-list{margin-top:24px;display:grid;gap:8px;font-weight:600}
+form{background:var(--surface);color:var(--ink);border-radius:var(--radius);padding:30px;display:grid;gap:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:.9rem}
+input,select,textarea{font:inherit;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 20%,transparent)}
+textarea{min-height:110px;resize:vertical}
+.agree{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.88rem;color:var(--muted)}
+.agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--primary);flex:none}
+.agree a{color:var(--primary);font-weight:700;text-decoration:underline}
+form .btn{width:100%}
+form .btn[disabled]{opacity:.6;cursor:wait}
+.ok{display:none;text-align:center;padding:30px 10px}
+.ok h3{font-size:1.6rem;margin-bottom:8px}
+.ok p{color:var(--muted);margin:0 auto 18px}
+.sent form .fields{display:none}
+.sent .ok{display:block}
+iframe[name="hidden_iframe"]{display:none}
+
+/* ===== Footer ===== */
+footer{background:var(--footer);color:#f3e9e0;padding:50px 0 30px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin-bottom:28px}
+.foot p{opacity:.7;max-width:320px;font-size:.93rem;margin-top:8px}
+.foot ul{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:flex-start}
+.foot a:hover{color:var(--accent)}
+.themes{display:flex;gap:8px;align-items:center;font-size:.85rem;opacity:.9}
+.themes button{width:24px;height:24px;border-radius:50%;border:2px solid #fff6;cursor:pointer}
+.copy{border-top:1px solid #ffffff22;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.85rem;opacity:.8}
+
+/* ===== Terms modal (CSS only) ===== */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(20,10,5,.6);display:none;align-items:center;justify-content:center;padding:20px}
+.modal:target{display:flex}
+.modal .sheet{background:var(--surface);color:var(--ink);border-radius:var(--radius);max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:32px;position:relative}
+.modal h2{font-size:1.8rem;margin-bottom:4px}
+.modal h3{font-family:'DM Sans',sans-serif;font-size:1rem;margin:18px 0 4px}
+.modal p,.modal li{color:var(--muted);font-size:.95rem}
+.modal li{margin-left:18px;list-style:disc}
+.modal .x{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:1.3rem}
+
+/* ===== Responsive ===== */
+@media (max-width:900px){
+  .hero-grid,.two,.quote-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .strip .wrap{grid-template-columns:1fr 1fr}
+  .fan{height:360px;max-width:520px;margin:0 auto;width:100%}
+  .chip{width:150px}.chip b{height:170px}
+  .burger{display:flex}
+  .bar .btn{display:none}
+  nav{position:absolute;left:20px;right:20px;top:76px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:10px;box-shadow:var(--shadow);display:none}
+  #menu:checked~nav{display:block}
+  nav ul{flex-direction:column}
+  nav a{padding:14px 16px}
+}
+@media (max-width:560px){
+  .steps,.row{grid-template-columns:1fr}
+  .block{padding:56px 0}
+  form{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap" style="position:relative">
+    <div class="bar">
+      <a href="#top" class="logo">Bright<span>Walls</span></a>
+      <input type="checkbox" id="menu" aria-label="Toggle menu">
+      <label for="menu" class="burger" aria-label="Menu"><i></i><i></i><i></i></label>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">How it works</a></li>
+          <li><a href="#why">Why us</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a href="#quote" class="btn btn-primary">Get free quote</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Fresh paint, fixed price, zero mess.</h1>
+      <p class="lead">Interior and exterior house painting, texture finishes and waterproofing, done by trained crews and covered by a 2-year warranty.</p>
+      <div class="hero-cta">
+        <a href="#quote" class="btn btn-primary">Get a free quote</a>
+        <a href="#services" class="btn btn-ghost">See services</a>
+      </div>
+      <ul class="ticks">
+        <li>Fixed quotes</li><li>2-year warranty</li><li>Furniture protected</li>
+      </ul>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <div class="chip c1"><b></b><span>Interior</span><small>Smooth, washable finish</small></div>
+      <div class="chip c2"><b></b><span>Texture</span><small>Feature walls</small></div>
+      <div class="chip c3"><b></b><span>Exterior</span><small>Weather-proof coats</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><strong>2 years</strong><span>Written warranty</span></div>
+    <div><strong>Fixed</strong><span>Quote, no surprises</span></div>
+    <div><strong>24 hrs</strong><span>Quote response</span></div>
+    <div><strong>Free</strong><span>Site visit</span></div>
+  </div>
+</div>
+
+<section class="block" id="services">
+  <div class="wrap">
+    <h2 class="sec-title">What we paint</h2>
+    <p class="sec-sub">Pick a service and we'll send a fixed quote after a free site visit.</p>
+    <div class="cards">
+      <article class="card"><div class="swatch"></div><div class="in"><h3>Interior painting</h3><p>Walls, ceilings, doors and trims. Crack filling, putty and primer included.</p><a href="#quote" data-service="Interior Painting">Book this service</a></div></article>
+      <article class="card"><div class="swatch"></div><div class="in"><h3>Exterior painting</h3><p>Weather-resistant coats that protect your home against sun and rain.</p><a href="#quote" data-service="Exterior Painting">Book this service</a></div></article>
+      <article class="card"><div class="swatch"></div><div class="in"><h3>Texture & designer walls</h3><p>Feature walls, stencils and textured finishes for living rooms and bedrooms.</p><a href="#quote" data-service="Texture & Designer Walls">Book this service</a></div></article>
+      <article class="card"><div class="swatch"></div><div class="in"><h3>Waterproofing</h3><p>Terrace, bathroom and wall seepage treatment that stops damp at the source.</p><a href="#quote" data-service="Waterproofing">Book this service</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="process">
+  <div class="wrap">
+    <h2 class="sec-title">From enquiry to finished walls</h2>
+    <p class="sec-sub">Four steps, and you know the price before we start.</p>
+    <div class="steps">
+      <div class="step"><h3>Send your details</h3><p>Fill the short form below. We reply within 24 hours.</p></div>
+      <div class="step"><h3>Free site visit</h3><p>We measure, check wall condition and suggest finishes.</p></div>
+      <div class="step"><h3>Fixed quote</h3><p>One written price covering paint, labour and prep.</p></div>
+      <div class="step"><h3>Paint and handover</h3><p>We cover, paint, clean up and walk through it with you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="why">
+  <div class="wrap two">
+    <div>
+      <h2 class="sec-title">Why homeowners choose us</h2>
+      <p class="sec-sub">Clear pricing, careful crews, and work that lasts.</p>
+      <ul class="why">
+        <li><div><b>Prices that don't change</b><span>The quote you accept is the price you pay.</span></div></li>
+        <li><div><b>Your home stays clean</b><span>Floors, furniture and fittings are covered before work starts.</span></div></li>
+        <li><div><b>2-year warranty</b><span>Peeling or flaking from workmanship is repainted free.</span></div></li>
+        <li><div><b>Proper surface prep</b><span>Cracks, damp and old paint are treated before the first coat.</span></div></li>
+      </ul>
+    </div>
+    <div id="faq">
+      <h2 class="sec-title">Common questions</h2>
+      <p class="sec-sub">Anything else? Ask in the form below.</p>
+      <details><summary>How long does a 2-bedroom flat take?</summary><p>Usually 4 to 6 working days, depending on wall condition and finish.</p></details>
+      <details><summary>Do I need to move furniture?</summary><p>No. We move and cover it, then put it back when the job is done.</p></details>
+      <details><summary>Is the site visit really free?</summary><p>Yes. There is no charge and no obligation to book.</p></details>
+      <details><summary>What does the warranty cover?</summary><p>Peeling, flaking and blistering caused by workmanship. See the terms for full details.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="block quote" id="quote">
+  <div class="wrap quote-grid">
+    <div>
+      <h2>Get your free quote</h2>
+      <p>Tell us what you need. Your details reach our team instantly and we call you within 24 hours.</p>
+      <ul class="contact-list">
+        <li>Free site visit</li>
+        <li>Fixed written quote</li>
+        <li>No obligation</li>
+      </ul>
+    </div>
+
+    <div id="formbox">
+      <!-- Sends straight to your Google Form -->
+      <form id="quoteForm" method="POST" target="hidden_iframe"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSdY3GuZwfVySxy--KLYTrzapCc5yC2vClmFVjw0PD-b0CO2ZA/formResponse">
+        <div class="fields" style="display:grid;gap:16px">
+          <div class="row">
+            <label>Name
+              <input type="text" name="entry.550721054" placeholder="Your full name" required autocomplete="name"></label>
+            <label>Phone
+              <input type="tel" name="entry.914831573" placeholder="Mobile number" required autocomplete="tel" pattern="[0-9+\s\-]{8,15}"></label>
+          </div>
+          <label>Email
+            <input type="email" name="entry.1937999209" placeholder="you@example.com" required autocomplete="email"></label>
+          <label>Service
+            <select name="entry.94678490" id="service" required>
+              <option value="" disabled selected>Choose a service</option>
+              <option>Interior Painting</option>
+              <option>Exterior Painting</option>
+              <option>Texture & Designer Walls</option>
+              <option>Waterproofing</option>
+              <option>Other</option>
+            </select></label>
+          <label>Message
+            <textarea name="entry.75927326" placeholder="Tell us about your space, size and timing"></textarea></label>
+          <label class="agree">
+            <input type="checkbox" required>
+            <span>I agree to the <a href="#terms">Terms & Conditions</a> and to being contacted about my enquiry.</span>
+          </label>
+          <button class="btn btn-primary" type="submit" id="send">Send my request</button>
+        </div>
+        <div class="ok" role="status">
+          <h3>Request received</h3>
+          <p>Thank you. We'll call you within 24 hours to book your free site visit.</p>
+          <button class="btn btn-ghost" type="button" id="again">Send another request</button>
+        </div>
+      </form>
+      <iframe name="hidden_iframe" id="hidden_iframe" title="Form submission"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="logo" style="font-size:1.5rem">Bright<span style="color:var(--accent)">Walls</span> Painting</a>
+        <p>Interior and exterior painting, texture finishes and waterproofing with fixed quotes.</p>
+      </div>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#quote">Get quote</a></li>
+        <li><a href="#terms">Terms & Conditions</a></li>
+      </ul>
+      <div class="themes" role="group" aria-label="Colour theme">Colours
+        <button style="background:#c8553d" data-t="" aria-label="Terracotta"></button>
+        <button style="background:#5b7f5e" data-t="sage" aria-label="Sage"></button>
+        <button style="background:#3f4bb8" data-t="indigo" aria-label="Indigo"></button>
+        <button style="background:#e39a0b" data-t="sunny" aria-label="Sunny"></button>
+        <button style="background:#0e8a9b" data-t="ocean" aria-label="Ocean"></button>
+        <button style="background:#d6456b" data-t="rose" aria-label="Rose"></button>
+        <button style="background:#1f2937" data-t="slate" aria-label="Slate"></button>
+      </div>
+    </div>
+    <div class="copy"><span>© 2026 BrightWalls Painting. All rights reserved.</span><a href="#terms">Terms & Conditions</a></div>
+  </div>
+</footer>
+
+<!-- Terms & Conditions -->
+<div class="modal" id="terms" role="dialog" aria-labelledby="tt">
+  <div class="sheet">
+    <a href="#quote" class="x" aria-label="Close">×</a>
+    <h2 id="tt">Terms & Conditions</h2>
+    <p>Last updated December 2026. By sending an enquiry or booking a service you agree to these terms.</p>
+    <h3>1. Quotes</h3>
+    <p>Quotes are free and based on a site visit. A written quote is fixed for 15 days and covers the work, paint and labour listed in it. Changes to the scope are agreed in writing before any extra cost applies.</p>
+    <h3>2. Booking and payment</h3>
+    <ul><li>An advance may be requested to confirm your booking and buy materials.</li><li>The balance is due when the work is completed and you are satisfied.</li><li>Payment terms are stated in your quote.</li></ul>
+    <h3>3. Access and preparation</h3>
+    <p>You will give our team safe access to the property during agreed hours. We move and cover furniture; please remove valuables and fragile items beforehand.</p>
+    <h3>4. Schedule</h3>
+    <p>Timelines are estimates. Rain, damp walls or hidden defects can delay work, and we will tell you as soon as we know.</p>
+    <h3>5. Warranty</h3>
+    <p>We give a 2-year warranty from the completion date against peeling, flaking and blistering caused by our workmanship. It does not cover damage from leaks, seepage not treated by us, structural movement, physical damage, or work altered by others.</p>
+    <h3>6. Cancellation</h3>
+    <p>Please give at least 48 hours' notice to reschedule or cancel. Materials already bought for your job may be charged.</p>
+    <h3>7. Liability</h3>
+    <p>We take care to protect your property. Any damage caused by our team must be reported before we leave the site so we can put it right.</p>
+    <h3>8. Your information</h3>
+    <p>The name, phone, email and message you submit are used only to respond to your enquiry and are not sold or shared for marketing by third parties. Form entries are stored in our Google Form responses.</p>
+    <h3>9. Changes</h3>
+    <p>We may update these terms. The version on this page applies at the time of your booking.</p>
+    <p style="margin-top:20px"><a href="#quote" class="btn btn-primary">Close and continue</a></p>
+  </div>
+</div>
+
+<script>
+/* Google Form submit with no page reload */
+(function(){
+  var f=document.getElementById('quoteForm'),box=document.getElementById('formbox'),
+      btn=document.getElementById('send'),ifr=document.getElementById('hidden_iframe'),sent=false;
+  f.addEventListener('submit',function(){sent=true;btn.disabled=true;btn.textContent='Sending...'});
+  ifr.addEventListener('load',function(){
+    if(!sent)return;
+    box.classList.add('sent');f.reset();btn.disabled=false;btn.textContent='Send my request';sent=false;
+  });
+  document.getElementById('again').addEventListener('click',function(){box.classList.remove('sent')});
+  /* "Book this service" buttons preselect the service */
+  document.querySelectorAll('[data-service]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var s=document.getElementById('service');
+      for(var i=0;i<s.options.length;i++){if(s.options[i].text===a.dataset.service){s.selectedIndex=i}}
+    });
+  });
+  /* Colour themes */
+  var saved='';try{saved=localStorage.getItem('bw-theme')||''}catch(e){}
+  if(saved)document.documentElement.setAttribute('data-theme',saved);
+  document.querySelectorAll('[data-t]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.dataset.t;
+      if(t)document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme');
+      try{localStorage.setItem('bw-theme',t)}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
