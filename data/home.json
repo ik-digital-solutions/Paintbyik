@@ -1,9 +1,0 @@
-{
-  "title": "Welcome to My First Cloudflare Page",
-  "subtitle": "All HTML, CSS, and JS in one index.html file, powered by JSON",
-  "features": [
-    "Single index.html file with embedded styles and script",
-    "Dynamic content loaded from data/home.json",
-    "Ready to drag-and-drop into Cloudflare Pages"
-  ]
-}
