@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerly – Accounts</title>
+<style>
+:root{--paper:#f2f5f7;--card:#fff;--ink:#13203a;--muted:#5b6b82;--line:#d8e0e8;--accent:#0e6b63;--accent-ink:#fff;--danger:#a73a2c;--good:#0e6b63;--soft:#e4efee;--shadow:0 1px 2px rgba(19,32,58,.08);--head:Georgia,"Iowan Old Style","Times New Roman",serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#0f1724;--card:#17212f;--ink:#e8eef5;--muted:#9aabc0;--line:#2a3a50;--accent:#3fb8aa;--accent-ink:#06201d;--danger:#ef8b7c;--good:#5fd0c2;--soft:#1b3030;--shadow:none}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 var(--body);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{max-width:960px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:inherit}
+.logo svg{width:34px;height:34px;flex:none}.logo span{font:700 1.35rem var(--head)}
+.menu{position:relative}.menu.open{z-index:5}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger.solid{background:var(--danger);color:#fff;border-color:var(--danger)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:.9rem}
+.caret{width:10px;height:10px;transition:transform .15s}.menu.open .caret{transform:rotate(180deg)}
+.drop{position:absolute;right:0;top:calc(100% + 6px);min-width:210px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px;display:none}
+.menu.open .drop{display:block}
+.drop button{width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:10px 12px;cursor:pointer;display:block}
+.drop button:hover{background:var(--soft)}.drop .d{color:var(--danger)}
+.drop small{display:block;color:var(--muted);font-size:.78rem}
+main{max-width:960px;margin:0 auto;padding:24px 20px 80px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.bar h1{font:700 1.6rem var(--head);margin:0 auto 0 0}.bar .count{color:var(--muted);font-size:.95rem}
+.list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:start}
+.acct{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;box-shadow:var(--shadow)}
+.acct.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.row{display:flex;align-items:flex-start;gap:4px;padding:6px 6px 6px 0}
+.main{flex:1;min-width:0;display:flex;gap:12px;text-align:left;background:none;border:0;padding:8px 8px 8px 14px;cursor:pointer;border-radius:8px}
+.ico{width:48px;height:48px;border-radius:8px;flex:none;background:var(--soft);display:grid;place-items:center;overflow:hidden;font:700 1.3rem var(--head);color:var(--accent)}
+.ico img{width:100%;height:100%;object-fit:cover}
+.info{min-width:0;flex:1}.info h3{margin:0;font-size:1.05rem;overflow-wrap:anywhere}
+.info p{margin:2px 0 0;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.bal{display:block;margin-top:6px;font:700 1.15rem var(--head)}.bal.neg{color:var(--danger)}
+.dbtn{background:none;border:0;cursor:pointer;border-radius:6px;width:36px;height:36px;font-size:1.3rem;line-height:1;color:var(--muted)}
+.dbtn:hover{background:var(--soft);color:var(--ink)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 14px}
+.empty{border:2px dashed var(--line);border-radius:12px;padding:40px 20px;text-align:center;color:var(--muted);grid-column:1/-1}
+.empty strong{display:block;color:var(--ink);font:700 1.2rem var(--head);margin-bottom:4px}
+dialog{border:1px solid var(--line);border-radius:14px;padding:0;background:var(--card);color:var(--ink);width:min(460px,calc(100vw - 32px));max-height:90vh;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,18,30,.55)}
+.dl{padding:20px}.dl h2{margin:0 0 4px;font:700 1.3rem var(--head)}.dl .sub{margin:0 0 8px;color:var(--muted);font-size:.92rem}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}label span{font-weight:400;color:var(--muted)}
+input[type=text],input[type=url],input[type=number],input[type=date],input[type=time],select,textarea{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:10px 12px;min-height:42px}
+textarea{resize:vertical;min-height:64px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--danger);font-size:.85rem;min-height:1.1em;margin-top:4px}
+.acts{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.prev{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--muted);font-size:.85rem}.prev .ico{width:36px;height:36px;font-size:1rem}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.sum div{background:var(--paper);border-radius:8px;padding:8px 10px;font-size:.8rem;color:var(--muted)}.sum b{display:block;font-size:1rem;color:var(--ink)}
+.tl{overflow:auto;max-height:50vh;margin:0 -4px;padding:0 4px}
+.tx{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.tx .m{flex:1;min-width:0;overflow-wrap:anywhere}.tx .m small{display:block;color:var(--muted)}
+.tx .a{font-weight:700;white-space:nowrap}.tx .a.in{color:var(--good)}.tx .a.out{color:var(--danger)}
+.tx .x{background:none;border:0;cursor:pointer;color:var(--muted);font-size:1.1rem;padding:0 6px;border-radius:6px}.tx .x:hover{color:var(--danger)}
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;display:grid;gap:8px;z-index:9999;width:min(420px,calc(100vw - 32px))}
+.toast{background:var(--ink);color:var(--paper);padding:11px 16px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.3);animation:in .2s ease-out}.toast.bad{background:var(--danger);color:#fff}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.toast{animation:none}.caret{transition:none}}
+@media (max-width:520px){.logo span{display:none}.top-in{gap:8px;padding:10px 12px}.btn{padding:8px 10px}}
+
+main{padding-bottom:110px}
+#toasts{bottom:84px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+.nav-in{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.nav button{background:none;border:0;border-top:3px solid transparent;cursor:pointer;padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:.78rem}
+.nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav button[aria-current]{color:var(--accent);border-top-color:var(--accent);font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.9rem}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.hero{background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.hero span{display:block;opacity:.85;font-size:.9rem}.hero .big{display:block;font:700 2.2rem/1.2 var(--head)}
+.sum b.in{color:var(--good)}.sum b.out{color:var(--danger)}
+.grid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:12px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.grid2 .card{margin:0}.card h3{margin:0 0 8px;font:700 1.05rem var(--head)}
+.card svg{width:100%;height:auto;display:block}
+.axis{stroke:var(--line);stroke-width:1}.lbl{fill:var(--muted);font-size:9px}
+.area{fill:var(--accent);fill-opacity:.15}.line{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round}.dot{fill:var(--accent)}
+.bi{fill:var(--good)}.be{fill:var(--danger)}
+.donut{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.donut svg{width:150px;flex:none}
+.leg{flex:1;min-width:150px;display:grid;gap:6px;font-size:.88rem}
+.leg div{display:flex;align-items:center;gap:8px}.leg i{width:10px;height:10px;border-radius:3px;flex:none}.leg em{margin-left:auto;font-style:normal;color:var(--muted)}
+.ab{margin:8px 0}.ab div:first-child{display:flex;justify-content:space-between;font-size:.9rem}
+.track{height:8px;border-radius:4px;background:var(--soft);margin-top:4px;overflow:hidden}.fill{height:100%;background:var(--accent);border-radius:4px}
+.key{display:flex;gap:12px;font-size:.8rem;color:var(--muted);margin-top:6px}.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.dh{font-size:.85rem;font-weight:700;color:var(--muted);margin:16px 0 6px}
+.hr{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.hr.click{cursor:pointer;width:100%;text-align:left}
+.hr .ico{width:38px;height:38px;font-size:1rem}.hr .m{flex:1;min-width:0;overflow-wrap:anywhere}.hr .m small{display:block;color:var(--muted)}
+.hr .a{font-weight:700;white-space:nowrap}.hr .a.in{color:var(--good)}.hr .a.out{color:var(--danger)}
+input[type=search]{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px;min-height:46px;margin-bottom:10px}
+#sMore,#hMore{text-align:center;margin-top:10px}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="#" aria-label="Ledgerly home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0e6b63"/><path d="M10 28V12m6 16V18m6 10V15m6 13V22" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg><span>Ledgerly</span></a>
+  <div class="menu"><button class="btn" data-tog aria-haspopup="true" aria-expanded="false">Backup <svg class="caret" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <div class="drop" role="menu"><button role="menuitem" id="bDownload">Download backup<small>Save everything as a JSON file</small></button><button role="menuitem" id="bRestore">Restore backup<small>Load a JSON file you saved before</small></button></div></div>
+  <div class="menu"><button class="btn" data-tog aria-haspopup="true" aria-expanded="false">Menu <svg class="caret" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <div class="drop" role="menu"><button role="menuitem" class="d" id="bReset">Reset<small>Clear saved accounts and caches</small></button></div></div>
+</div></header>
+
+<main>
+  <section id="tab-home" aria-label="Home"></section>
+  <section id="tab-history" aria-label="History" hidden>
+    <div class="bar"><h1>History</h1><span class="count" id="hCount"></span></div>
+    <div class="chips" id="hChips"><button class="chip on" data-f="all">All</button><button class="chip" data-f="income">Income</button><button class="chip" data-f="expense">Expense</button><button class="chip" data-f="transfer">Transfers</button></div>
+    <div id="hList"></div><div id="hMore"></div>
+  </section>
+  <section id="tab-search" aria-label="Search" hidden>
+    <div class="bar"><h1>Search</h1></div>
+    <input type="search" id="sq" placeholder="Name, description, account, amount or date" autocomplete="off" aria-label="Search transactions">
+    <div class="two"><select id="sType" aria-label="Type"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expense</option><option value="transfer">Transfers</option></select><select id="sAcc" aria-label="Account"></select></div>
+    <p class="count" id="sCount" style="margin:12px 0"></p>
+    <div id="sAccts"></div><div id="sList"></div><div id="sMore"></div>
+  </section>
+  <section id="tab-accounts" aria-label="Accounts" hidden>
+    <div class="bar"><h1>Accounts</h1><span class="count" id="count" aria-live="polite"></span><button class="btn primary" id="bCreate">+ Create account</button></div>
+    <section class="list" id="list" aria-label="Your accounts"></section>
+  </section>
+</main>
+<nav class="nav" aria-label="Main"><div class="nav-in">
+  <button data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button data-tab="history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button>
+  <button data-tab="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search</button>
+  <button data-tab="accounts"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Accounts</button>
+</div></nav>
+<input type="file" id="file" accept="application/json,.json" class="sr" tabindex="-1" aria-hidden="true">
+
+<dialog id="dCreate" aria-labelledby="tCreate"><div class="dl">
+  <h2 id="tCreate">Create account</h2><p class="sub">Add a name, an icon and a short note.</p>
+  <label for="fName">Account name</label><input type="text" id="fName" maxlength="60" autocomplete="off" placeholder="e.g. HDFC Savings"><div class="err" id="eName"></div>
+  <label for="fIcon">Icon source URL <span>(optional)</span></label><input type="url" id="fIcon" placeholder="https://example.com/logo.png" autocomplete="off"><div class="err" id="eIcon"></div>
+  <div class="prev"><div class="ico" id="pIco">?</div><span>Icon preview</span></div>
+  <label for="fDesc">Description <span>(optional)</span></label><textarea id="fDesc" maxlength="240" placeholder="What is this account used for?"></textarea>
+  <div class="acts"><button class="btn" id="cCancel" type="button">Cancel</button><button class="btn primary" id="cSave" type="button">Create account</button></div>
+</div></dialog>
+
+<dialog id="dTx" aria-labelledby="xTitle"><div class="dl">
+  <h2 id="xTitle"></h2><p class="sub" id="xSub"></p>
+  <label for="xAmt">Amount</label><input type="number" id="xAmt" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+  <label for="xCat">Category</label><input type="text" id="xCat" list="cats" maxlength="40" autocomplete="off"><datalist id="cats"></datalist>
+  <label for="xDesc">Description <span>(optional)</span></label><textarea id="xDesc" maxlength="200"></textarea>
+  <div class="two"><div><label for="xDate">Date</label><input type="date" id="xDate"></div><div><label for="xTime">Time</label><input type="time" id="xTime"></div></div>
+  <div class="err" id="xErr"></div>
+  <div class="acts"><button class="btn" id="xCancel" type="button">Cancel</button><button class="btn primary" id="xSave" type="button"></button></div>
+</div></dialog>
+
+<dialog id="dTr" aria-labelledby="tTr"><div class="dl">
+  <h2 id="tTr">Transfer money</h2><p class="sub">Moves money between two of your accounts. Category is set to Transfer.</p>
+  <label for="tFrom">From account</label><select id="tFrom"></select>
+  <label for="tTo">To account</label><select id="tTo"></select>
+  <label for="tAmt">Amount</label><input type="number" id="tAmt" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+  <div class="two"><div><label for="tDate">Date</label><input type="date" id="tDate"></div><div><label for="tTime">Time</label><input type="time" id="tTime"></div></div>
+  <div class="err" id="tErr"></div>
+  <div class="acts"><button class="btn" id="tCancel" type="button">Cancel</button><button class="btn primary" id="tSave" type="button">Transfer</button></div>
+</div></dialog>
+
+<dialog id="dView" aria-labelledby="vTitle"><div class="dl">
+  <h2 id="vTitle"></h2><div class="sum" id="vSum"></div><div class="tl" id="vList"></div>
+  <div class="acts"><button class="btn" id="vClose" type="button">Close</button></div>
+</div></dialog>
+
+<dialog id="dConfirm" aria-labelledby="cTitle"><div class="dl">
+  <h2 id="cTitle"></h2><p class="sub" id="cText"></p>
+  <div class="acts"><button class="btn" id="kNo" type="button">Cancel</button><button class="btn danger solid" id="kYes" type="button"></button></div>
+</div></dialog>
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var KEY='ledgerly.accounts.v2', OLD='ledgerly.accounts.v1', mem=null, accounts=[], selId=null, editId=null, txAcc=null, txType='income', viewId=null;
+var TYPES=['income','expense','tin','tout'];
+var CATS={income:['Salary','Freelance','Interest','Gift','Refund','Other'],expense:['Food','Rent','Bills','Transport','Shopping','Health','Entertainment','Other']};
+function $(i){return document.getElementById(i)}
+function uid(){try{if(window.crypto&&crypto.randomUUID)return crypto.randomUUID()}catch(e){}return 'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function r2(n){return Math.round(n*100)/100}
+function money(n){try{return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(n)}catch(e){return '₹'+n.toFixed(2)}}
+function p2(n){return (n<10?'0':'')+n}
+function nowParts(){var d=new Date();return {d:d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),t:p2(d.getHours())+':'+p2(d.getMinutes())}}
+function safeUrl(u){u=(u||'').trim();if(!u)return '';try{var p=new URL(u);if(p.protocol==='http:'||p.protocol==='https:')return p.href}catch(e){}return /^data:image\//i.test(u)?u:null}
+function find(id){for(var i=0;i<accounts.length;i++)if(accounts[i].id===id)return accounts[i];return null}
+function bal(a){return r2(a.tx.reduce(function(s,t){return s+((t.type==='income'||t.type==='tin')?t.amount:-t.amount)},0))}
+function str(v,n){return typeof v==='string'?v.slice(0,n):''}
+function clean(arr){var out=[];arr.forEach(function(a){
+  if(!a||typeof a.name!=='string'||!a.name.trim())return;
+  var tx=[];(Array.isArray(a.tx)?a.tx:[]).forEach(function(t){
+    if(!t||TYPES.indexOf(t.type)<0||!(t.amount>0)||typeof t.at!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(t.at))return;
+    tx.push({id:str(t.id,60)||uid(),type:t.type,amount:r2(+t.amount),category:str(t.category,40),description:str(t.description,200),at:t.at.slice(0,16),peer:str(t.peer,60),tid:str(t.tid,60)});});
+  out.push({id:str(a.id,60)||uid(),name:a.name.trim().slice(0,60),icon:safeUrl(str(a.icon,2000))||'',description:str(a.description,240),createdAt:str(a.createdAt,40)||new Date().toISOString(),tx:tx});});
+  return out}
+function load(){try{var raw=localStorage.getItem(KEY)||localStorage.getItem(OLD);if(raw){var d=JSON.parse(raw);if(Array.isArray(d))return clean(d)}}catch(e){if(mem)return mem}return mem||[]}
+function save(){mem=accounts;try{localStorage.setItem(KEY,JSON.stringify(accounts))}catch(e){toast('Browser storage is unavailable. Use Backup to keep your data.',true)}}
+function toast(m,bad){var t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.textContent=m;$('toasts').appendChild(t);setTimeout(function(){t.remove()},3600)}
+function initial(n){return (n||'?').trim().charAt(0).toUpperCase()||'?'}
+var badIcons={};
+function iconNode(a,el){el.textContent='';if(a.icon&&!badIcons[a.icon]){var im=new Image();im.alt='';im.referrerPolicy='no-referrer';im.onerror=function(){badIcons[a.icon]=1;el.textContent=initial(a.name)};im.src=a.icon;el.appendChild(im)}else el.textContent=initial(a.name)}
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function fmtAt(s){var d=new Date(s);return isNaN(d)?s:d.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})}
+
+/* render */
+function renderAccounts(){
+  var list=$('list');list.textContent='';
+  $('count').textContent=accounts.length?accounts.length+(accounts.length===1?' account':' accounts'):'';
+  if(!accounts.length){var e=mk('div','empty');e.appendChild(mk('strong',null,'No accounts yet'));e.appendChild(document.createTextNode('Select Create account to add your first one, or restore a backup.'));list.appendChild(e);return}
+  accounts.forEach(function(a){
+    var c=mk('article','acct'+(a.id===selId?' sel':''));
+    var row=mk('div','row');
+    var main=mk('button','main');main.type='button';main.setAttribute('aria-expanded',String(a.id===selId));
+    var ico=mk('div','ico');iconNode(a,ico);
+    var info=mk('div','info');info.appendChild(mk('h3',null,a.name));
+    if(a.description)info.appendChild(mk('p',null,a.description));
+    var b=bal(a);info.appendChild(mk('span','bal'+(b<0?' neg':''),money(b)));
+    main.appendChild(ico);main.appendChild(info);
+    main.onclick=function(){selId=(selId===a.id)?null:a.id;render()};
+    var menu=mk('div','menu');
+    var db=mk('button','dbtn','\u22EE');db.type='button';db.setAttribute('data-tog','');db.setAttribute('aria-haspopup','true');db.setAttribute('aria-expanded','false');db.setAttribute('aria-label','Options for '+a.name);
+    var dr=mk('div','drop');dr.setAttribute('role','menu');
+    [['Edit',''],['Reset','d'],['Delete','d']].forEach(function(o){var bt=mk('button',o[1],o[0]);bt.type='button';bt.setAttribute('role','menuitem');bt.onclick=function(){closeMenus();({Edit:function(){openEdit(a)},Reset:function(){doReset(a)},Delete:function(){doDelete(a)}})[o[0]]()};dr.appendChild(bt)});
+    menu.appendChild(db);menu.appendChild(dr);
+    row.appendChild(main);row.appendChild(menu);c.appendChild(row);
+    if(a.id===selId){
+      var ac=mk('div','actions');
+      [['Add income','primary',function(){openTx(a,'income')}],['Add expense','',function(){openTx(a,'expense')}],['View all transactions','',function(){openView(a)}],['Transfer','',function(){openTr(a)}]].forEach(function(o){var bt=mk('button','btn sm '+o[1],o[0]);bt.type='button';bt.onclick=o[2];ac.appendChild(bt)});
+      c.appendChild(ac)}
+    list.appendChild(c)});
+}
+
+/* tabs, charts, history, search */
+var tab='home',range=30,hType='all',hLimit=60,sLimit=60;
+var COLORS=['#0e8f83','#e0a030','#5b7cfa','#d9534f','#8e5bd0','#3aa655','#8a97a8'];
+var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var NS='http://www.w3.org/2000/svg';
+function sv(tag,at,par,txt){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;if(par)par.appendChild(e);return e}
+function dstr(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function cutoff(){return range?dstr(addDays(new Date(),-(range-1))):''}
+function short(n){var a=Math.abs(n),g=n<0?'-':'';if(a>=1e7)return g+(a/1e7).toFixed(1).replace('.0','')+'Cr';if(a>=1e5)return g+(a/1e5).toFixed(1).replace('.0','')+'L';if(a>=1e3)return g+(a/1e3).toFixed(1).replace('.0','')+'k';return g+Math.round(a)}
+function sd(d){return d.getDate()+' '+MON[d.getMonth()].slice(0,3)}
+function allTx(){var o=[];accounts.forEach(function(a){a.tx.forEach(function(t){o.push({t:t,a:a})})});o.sort(function(x,y){return x.t.at<y.t.at?1:x.t.at>y.t.at?-1:0});return o}
+function isPos(t){return t.type==='income'||t.type==='tin'}
+function render(){renderAccounts();if(tab==='home')renderHome();else if(tab==='history')renderHistory();else if(tab==='search')renderSearch()}
+function setTab(n){tab=n;['home','history','search','accounts'].forEach(function(k){$('tab-'+k).hidden=(k!==n);var b=document.querySelector('[data-tab="'+k+'"]');if(k===n)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});render();window.scrollTo(0,0)}
+document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){setTab(b.getAttribute('data-tab'))}});
+function card(par,title){var c=mk('div','card');c.appendChild(mk('h3',null,title));par.appendChild(c);return c}
+
+function txRows(par,rows){var last='';rows.forEach(function(x){var t=x.t,a=x.a,day=t.at.slice(0,10);
+  if(day!==last){last=day;var td=dstr(new Date()),yd=dstr(addDays(new Date(),-1));par.appendChild(mk('div','dh',day===td?'Today':day===yd?'Yesterday':new Date(day+'T00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'})))}
+  var r=mk('div','hr'),ico=mk('div','ico');iconNode(a,ico);
+  var m=mk('div','m');m.appendChild(mk('b',null,t.category||'Uncategorised'));
+  m.appendChild(mk('small',null,a.name+(t.type==='tout'?' → '+t.peer:t.type==='tin'?' ← '+t.peer:'')+' · '+new Date(t.at).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})));
+  if(t.description)m.appendChild(mk('small',null,t.description));
+  r.appendChild(ico);r.appendChild(m);r.appendChild(mk('div','a '+(isPos(t)?'in':'out'),(isPos(t)?'+':'−')+money(t.amount)));par.appendChild(r)})}
+
+function lineChart(par,v,labs){
+  var W=360,H=150,L=6,R=6,T=16,B=22,n=v.length,mn=Math.min.apply(null,v),mx=Math.max.apply(null,v);
+  if(mx===mn){mx+=1;mn-=1}
+  var s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Balance trend line chart'},par);
+  function X(i){return L+(n>1?i*(W-L-R)/(n-1):0)}function Y(x){return T+(mx-x)*(H-T-B)/(mx-mn)}
+  sv('line',{x1:L,x2:W-R,y1:H-B,y2:H-B,'class':'axis'},s);
+  var d='';v.forEach(function(x,i){d+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(x).toFixed(1)});
+  sv('path',{d:d+'L'+X(n-1).toFixed(1)+' '+(H-B)+'L'+X(0).toFixed(1)+' '+(H-B)+'Z','class':'area'},s);
+  sv('path',{d:d,'class':'line'},s);sv('circle',{cx:X(n-1),cy:Y(v[n-1]),r:3.5,'class':'dot'},s);
+  sv('text',{x:L,y:10,'class':'lbl'},s,'High '+short(Math.max.apply(null,v))+'  Low '+short(Math.min.apply(null,v)));
+  sv('text',{x:L,y:H-6,'class':'lbl'},s,sd(labs[0]));sv('text',{x:W-R,y:H-6,'class':'lbl','text-anchor':'end'},s,sd(labs[n-1]))}
+
+function barChart(par,m){
+  var W=360,H=150,T=16,B=22,mx=1;m.forEach(function(x){mx=Math.max(mx,x.i,x.e)});
+  var s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Income and expense by month'},par),gw=(W-12)/m.length,bw=Math.min(16,gw/2-3);
+  sv('line',{x1:6,x2:W-6,y1:H-B,y2:H-B,'class':'axis'},s);sv('text',{x:6,y:10,'class':'lbl'},s,'Max '+short(mx));
+  m.forEach(function(x,k){var cx=6+k*gw+gw/2,hi=x.i/mx*(H-T-B),he=x.e/mx*(H-T-B);
+    sv('rect',{x:cx-bw-1,y:H-B-hi,width:bw,height:hi,rx:2,'class':'bi'},s);sv('rect',{x:cx+1,y:H-B-he,width:bw,height:he,rx:2,'class':'be'},s);
+    sv('text',{x:cx,y:H-7,'class':'lbl','text-anchor':'middle'},s,x.l)});
+  var kk=mk('div','key');kk.innerHTML='<span><i style="background:var(--good)"></i>Income</span><span><i style="background:var(--danger)"></i>Expense</span>';par.appendChild(kk)}
+
+function donut(par,cats,total){
+  var arr=Object.keys(cats).map(function(k){return [k,cats[k]]}).sort(function(a,b){return b[1]-a[1]});
+  if(!arr.length){par.appendChild(mk('p','count','No expenses in this period.'));return}
+  if(arr.length>5){var o=arr.slice(5).reduce(function(s,x){return s+x[1]},0);arr=arr.slice(0,5);arr.push(['Other',o])}
+  var w=mk('div','donut'),s=sv('svg',{viewBox:'0 0 100 100',role:'img','aria-label':'Expenses by category'},w),C=2*Math.PI*38,off=0,lg=mk('div','leg');
+  sv('circle',{cx:50,cy:50,r:38,fill:'none',stroke:'var(--soft)','stroke-width':14},s);
+  arr.forEach(function(x,i){var len=x[1]/total*C;sv('circle',{cx:50,cy:50,r:38,fill:'none',stroke:COLORS[i%COLORS.length],'stroke-width':14,'stroke-dasharray':len.toFixed(2)+' '+(C-len).toFixed(2),'stroke-dashoffset':(-off).toFixed(2),transform:'rotate(-90 50 50)'},s);off+=len;
+    var d=mk('div'),dot=mk('i');dot.style.background=COLORS[i%COLORS.length];d.appendChild(dot);d.appendChild(mk('span',null,x[0]));d.appendChild(mk('em',null,Math.round(x[1]/total*100)+'%'));lg.appendChild(d)});
+  sv('text',{x:50,y:48,'text-anchor':'middle','class':'lbl'},s,'Spent');sv('text',{x:50,y:60,'text-anchor':'middle',style:'font-size:11px;font-weight:700;fill:var(--ink)'},s,short(total));
+  w.appendChild(lg);par.appendChild(w)}
+
+function renderHome(){
+  var h=$('tab-home');h.textContent='';
+  if(!accounts.length){var e=mk('div','empty');e.appendChild(mk('strong',null,'Welcome to Ledgerly'));e.appendChild(document.createTextNode('Create your first account to see balances, trends and spending here.'));e.appendChild(document.createElement('br'));var b=mk('button','btn primary','+ Create account');b.style.marginTop='14px';b.onclick=function(){setTab('accounts');openCreate()};e.appendChild(b);h.appendChild(e);return}
+  var tx=allTx(),total=0,cut=cutoff(),inc=0,exp=0,cats={};
+  accounts.forEach(function(a){total+=bal(a)});total=r2(total);
+  tx.forEach(function(x){var t=x.t;if(cut&&t.at.slice(0,10)<cut)return;if(t.type==='income')inc+=t.amount;else if(t.type==='expense'){exp+=t.amount;var k=t.category||'Other';cats[k]=(cats[k]||0)+t.amount}});
+  inc=r2(inc);exp=r2(exp);
+  var hero=mk('div','hero');hero.appendChild(mk('span',null,'Total balance'));hero.appendChild(mk('b','big',money(total)));hero.appendChild(mk('span',null,'Across '+accounts.length+(accounts.length===1?' account':' accounts')));h.appendChild(hero);
+  var ch=mk('div','chips');[[30,'30 days'],[90,'3 months'],[365,'Year'],[0,'All time']].forEach(function(o){var b=mk('button','chip'+(o[0]===range?' on':''),o[1]);b.type='button';b.setAttribute('aria-pressed',String(o[0]===range));b.onclick=function(){range=o[0];renderHome()};ch.appendChild(b)});h.appendChild(ch);
+  var sm=mk('div','sum');[['Income',money(inc),'in'],['Expense',money(exp),'out'],['Net',money(r2(inc-exp)),inc-exp<0?'out':'in']].forEach(function(x){var d=mk('div',null,x[0]);d.appendChild(mk('b',x[2],x[1]));sm.appendChild(d)});h.appendChild(sm);
+  var g=mk('div','grid2');h.appendChild(g);
+  var tc=card(g,'Balance trend'),n=range;
+  if(!n){var first=tx.length?tx[tx.length-1].t.at.slice(0,10):dstr(new Date());n=Math.max(7,Math.min(365,Math.round((new Date(dstr(new Date())+'T00:00')-new Date(first+'T00:00'))/864e5)+1))}
+  var start=addDays(new Date(),-(n-1)),sk=dstr(start),net={},after=0;
+  tx.forEach(function(x){var t=x.t,d=t.at.slice(0,10),v=isPos(t)?t.amount:-t.amount;if(d>=sk){net[d]=(net[d]||0)+v;after+=v}});
+  var run=r2(total-after),vals=[],labs=[];
+  for(var i=0;i<n;i++){var d=addDays(start,i);run=r2(run+(net[dstr(d)]||0));vals.push(run);labs.push(d)}
+  lineChart(tc,vals,labs);
+  var bc=card(g,'Income vs expense, last 6 months'),ms=[],now=new Date();
+  for(var k=5;k>=0;k--){var md=new Date(now.getFullYear(),now.getMonth()-k,1);ms.push({key:md.getFullYear()+'-'+p2(md.getMonth()+1),l:MON[md.getMonth()].slice(0,3),i:0,e:0})}
+  tx.forEach(function(x){var t=x.t,mo=t.at.slice(0,7);ms.forEach(function(m){if(m.key===mo){if(t.type==='income')m.i+=t.amount;if(t.type==='expense')m.e+=t.amount}})});
+  barChart(bc,ms);
+  donut(card(g,'Spending by category'),cats,exp);
+  var ac=card(g,'Balance by account'),mx=1;accounts.forEach(function(a){mx=Math.max(mx,Math.abs(bal(a)))});
+  accounts.forEach(function(a){var r=mk('div','ab'),t=mk('div');t.appendChild(mk('span',null,a.name));t.appendChild(mk('b',null,money(bal(a))));var tr=mk('div','track'),f=mk('div','fill');f.style.width=Math.max(2,Math.abs(bal(a))/mx*100)+'%';tr.appendChild(f);r.appendChild(t);r.appendChild(tr);ac.appendChild(r)});
+  var rc=card(h,'Recent activity');if(tx.length)txRows(rc,tx.slice(0,5));else rc.appendChild(mk('p','count','No transactions yet. Open an account to add income or expense.'))}
+
+function renderHistory(){
+  var rows=allTx().filter(function(x){return hType==='all'||(hType==='transfer'?(x.t.type==='tin'||x.t.type==='tout'):x.t.type===hType)});
+  $('hCount').textContent=rows.length+(rows.length===1?' transaction':' transactions');
+  var l=$('hList'),m=$('hMore');l.textContent='';m.textContent='';
+  if(!rows.length){l.appendChild(mk('div','empty','No transactions yet.'));return}
+  txRows(l,rows.slice(0,hLimit));
+  if(rows.length>hLimit){var b=mk('button','btn','Show more');b.onclick=function(){hLimit+=60;renderHistory()};m.appendChild(b)}}
+$('hChips').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;hType=b.getAttribute('data-f');hLimit=60;this.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c===b)});renderHistory()});
+
+function hay(x){var t=x.t,a=x.a,d=new Date(t.at),y=t.at.slice(0,4),mo=t.at.slice(5,7),dd=t.at.slice(8,10),hh=t.at.slice(11,13),mi=t.at.slice(14,16),m=+mo,day=+dd,mn=MON[m-1].toLowerCase(),ms=mn.slice(0,3),wd=DAY[d.getDay()].toLowerCase();
+  var ty={income:'income credit',expense:'expense debit spent',tin:'transfer received in',tout:'transfer sent out'}[t.type];
+  return [t.category,t.description,a.name,a.description,t.peer,ty,t.amount.toFixed(2),String(t.amount),money(t.amount),t.at.slice(0,10),dd+'/'+mo+'/'+y,dd+'-'+mo+'-'+y,dd+'.'+mo+'.'+y,day+'/'+m+'/'+y,day+'-'+m+'-'+y,mo+'/'+dd+'/'+y,dd+'/'+mo,day+'/'+m,dd+'-'+mo,day+'-'+m,mo+'/'+y,day+' '+mn+' '+y,day+' '+ms+' '+y,mn+' '+day,ms+' '+day,day+' '+mn,day+' '+ms,mn+' '+y,ms+' '+y,mn,ms,y,wd,wd.slice(0,3),hh+':'+mi,((+hh+11)%12+1)+':'+mi+(+hh<12?' am':' pm')].join('|').toLowerCase()}
+function tokMatch(k,h,x){if(/^\d{1,2}$/.test(k)){var t=x.t,n=+k,txt=(t.category+' '+t.description+' '+x.a.name+' '+t.peer).toLowerCase();return txt.indexOf(k)>=0||+t.at.slice(8,10)===n||+t.at.slice(5,7)===n||t.amount===n}return h.indexOf(k)>=0}
+function renderSearch(){
+  var sel=$('sAcc'),cur=sel.value;sel.textContent='';var o=document.createElement('option');o.value='';o.textContent='All accounts';sel.appendChild(o);
+  accounts.forEach(function(a){var op=document.createElement('option');op.value=a.id;op.textContent=a.name;sel.appendChild(op)});sel.value=cur;if(sel.value!==cur)sel.value='';
+  var q=$('sq').value.toLowerCase().replace(/₹/g,'').trim(),toks=q?q.split(/\s+/):[],ty=$('sType').value,ac=sel.value;
+  var l=$('sList'),m=$('sMore'),sa=$('sAccts');l.textContent='';m.textContent='';sa.textContent='';
+  if(!toks.length&&ty==='all'&&!ac){$('sCount').textContent='Search by name, description, category, account, amount or date, for example “salary”, “20 Dec”, “12/2026” or “2026-12-20”.';return}
+  var rows=allTx().filter(function(x){var t=x.t;if(ty!=='all'&&(ty==='transfer'?(t.type!=='tin'&&t.type!=='tout'):t.type!==ty))return false;if(ac&&x.a.id!==ac)return false;if(!toks.length)return true;var h=hay(x);return toks.every(function(k){return tokMatch(k,h,x)})});
+  if(toks.length&&!ac&&ty==='all')accounts.filter(function(a){var h=(a.name+' '+a.description).toLowerCase();return toks.every(function(k){return h.indexOf(k)>=0})}).forEach(function(a){
+    var r=mk('button','hr click');r.type='button';var ico=mk('div','ico');iconNode(a,ico);var mm=mk('div','m');mm.appendChild(mk('b',null,a.name));mm.appendChild(mk('small',null,'Account'+(a.description?' · '+a.description:'')));
+    r.appendChild(ico);r.appendChild(mm);r.appendChild(mk('div','a',money(bal(a))));r.onclick=function(){selId=a.id;setTab('accounts')};sa.appendChild(r)});
+  $('sCount').textContent=rows.length+(rows.length===1?' transaction found':' transactions found');
+  txRows(l,rows.slice(0,sLimit));
+  if(rows.length>sLimit){var b=mk('button','btn','Show more');b.onclick=function(){sLimit+=60;renderSearch()};m.appendChild(b)}}
+$('sq').addEventListener('input',function(){sLimit=60;renderSearch()});$('sType').addEventListener('change',function(){sLimit=60;renderSearch()});$('sAcc').addEventListener('change',function(){sLimit=60;renderSearch()});
+
+/* menus (delegated) */
+function closeMenus(except){document.querySelectorAll('.menu.open').forEach(function(m){if(m!==except){m.classList.remove('open');var t=m.querySelector('[data-tog]');if(t)t.setAttribute('aria-expanded','false')}})}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-tog]');if(!t){closeMenus();return}var m=t.parentNode,open=!m.classList.contains('open');closeMenus(m);m.classList.toggle('open',open);t.setAttribute('aria-expanded',String(open))});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenus()});
+
+/* confirm */
+var onYes=null;
+function confirmBox(title,text,yes,cb){$('cTitle').textContent=title;$('cText').textContent=text;$('kYes').textContent=yes;onYes=cb;$('dConfirm').showModal()}
+$('kNo').onclick=function(){onYes=null;$('dConfirm').close()};
+$('kYes').onclick=function(){var f=onYes;onYes=null;$('dConfirm').close();if(f)f()};
+function enter(dlg,fn){$(dlg).addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'&&e.target.tagName!=='BUTTON'){e.preventDefault();fn()}})}
+
+/* create / edit account */
+function openCreate(){editId=null;$('tCreate').textContent='Create account';$('cSave').textContent='Create account';['fName','fIcon','fDesc'].forEach(function(i){$(i).value=''});$('eName').textContent='';$('eIcon').textContent='';$('pIco').textContent='?';$('dCreate').showModal();$('fName').focus()}
+function openEdit(a){openCreate();editId=a.id;$('tCreate').textContent='Edit account';$('cSave').textContent='Save changes';$('fName').value=a.name;$('fIcon').value=a.icon;$('fDesc').value=a.description;iconNode(a,$('pIco'))}
+$('bCreate').onclick=openCreate;$('cCancel').onclick=function(){$('dCreate').close()};
+var pv;$('fIcon').addEventListener('input',function(){clearTimeout(pv);pv=setTimeout(function(){var u=safeUrl($('fIcon').value);$('eIcon').textContent=(u===null)?'Enter a link starting with http:// or https://':'';iconNode({icon:u||'',name:$('fName').value||'?'},$('pIco'))},350)});
+function submitAcct(){
+  var name=$('fName').value.trim(),icon=safeUrl($('fIcon').value),ok=true;
+  $('eName').textContent='';$('eIcon').textContent='';
+  if(!name){$('eName').textContent='Enter an account name.';ok=false}
+  else if(accounts.some(function(a){return a.id!==editId&&a.name.toLowerCase()===name.toLowerCase()})){$('eName').textContent='An account with this name already exists.';ok=false}
+  if(icon===null){$('eIcon').textContent='Enter a link starting with http:// or https://';ok=false}
+  if(!ok){($('eName').textContent?$('fName'):$('fIcon')).focus();return}
+  var d=$('fDesc').value.trim();
+  if(editId){var a=find(editId);a.name=name;a.icon=icon||'';a.description=d;toast('Account updated')}
+  else{var n={id:uid(),name:name,icon:icon||'',description:d,createdAt:new Date().toISOString(),tx:[]};accounts.unshift(n);selId=n.id;toast('Account created: '+name)}
+  save();render();$('dCreate').close()}
+$('cSave').onclick=submitAcct;enter('dCreate',submitAcct);
+
+/* account menu actions */
+function doReset(a){confirmBox('Reset account?','All '+a.tx.length+' transaction(s) in “'+a.name+'” will be deleted and its balance returns to '+money(0)+'. Linked transfers stay in the other account.','Reset account',function(){a.tx=[];save();render();toast('Account reset')})}
+function doDelete(a){confirmBox('Delete account?','“'+a.name+'” and its transactions will be removed from this browser.','Delete account',function(){accounts=accounts.filter(function(z){return z.id!==a.id});if(selId===a.id)selId=null;save();render();toast('Account deleted')})}
+
+/* income / expense */
+function openTx(a,type){
+  txAcc=a.id;txType=type;
+  $('xTitle').textContent=(type==='income'?'Add income':'Add expense');
+  $('xSub').textContent=a.name+' · Balance '+money(bal(a));
+  $('xSave').textContent=type==='income'?'Add income':'Add expense';
+  $('cats').textContent='';CATS[type].forEach(function(c){var o=document.createElement('option');o.value=c;$('cats').appendChild(o)});
+  $('xAmt').value='';$('xCat').value='';$('xDesc').value='';$('xErr').textContent='';
+  var n=nowParts();$('xDate').value=n.d;$('xTime').value=n.t;
+  $('dTx').showModal();$('xAmt').focus()}
+function submitTx(){
+  var a=find(txAcc);if(!a)return;
+  var amt=r2(parseFloat($('xAmt').value)),cat=$('xCat').value.trim(),d=$('xDate').value,t=$('xTime').value,err=$('xErr');
+  if(!(amt>0)){err.textContent='Enter an amount greater than 0.';$('xAmt').focus();return}
+  if(!cat){err.textContent='Enter a category.';$('xCat').focus();return}
+  if(!d||!t){err.textContent='Choose a date and time.';return}
+  if(txType==='expense'&&amt>bal(a)){err.textContent='Not enough balance. Available: '+money(bal(a))+'.';$('xAmt').focus();return}
+  a.tx.push({id:uid(),type:txType,amount:amt,category:cat,description:$('xDesc').value.trim(),at:d+'T'+t,peer:'',tid:''});
+  save();render();$('dTx').close();toast((txType==='income'?'Income':'Expense')+' added: '+money(amt))}
+$('xSave').onclick=submitTx;$('xCancel').onclick=function(){$('dTx').close()};enter('dTx',submitTx);
+
+/* transfer */
+function openTr(a){
+  if(accounts.length<2){toast('Create at least two accounts to make a transfer.',true);return}
+  ['tFrom','tTo'].forEach(function(id){var s=$(id);s.textContent='';accounts.forEach(function(x){var o=document.createElement('option');o.value=x.id;o.textContent=x.name+' ('+money(bal(x))+')';s.appendChild(o)})});
+  $('tFrom').value=a.id;var other=accounts.filter(function(x){return x.id!==a.id})[0];$('tTo').value=other.id;
+  $('tAmt').value='';$('tErr').textContent='';var n=nowParts();$('tDate').value=n.d;$('tTime').value=n.t;
+  $('dTr').showModal();$('tAmt').focus()}
+function submitTr(){
+  var f=find($('tFrom').value),t=find($('tTo').value),amt=r2(parseFloat($('tAmt').value)),d=$('tDate').value,tm=$('tTime').value,err=$('tErr');
+  if(!f||!t){err.textContent='Choose both accounts.';return}
+  if(f.id===t.id){err.textContent='Choose two different accounts.';return}
+  if(!(amt>0)){err.textContent='Enter an amount greater than 0.';$('tAmt').focus();return}
+  if(!d||!tm){err.textContent='Choose a date and time.';return}
+  if(amt>bal(f)){err.textContent='Not enough balance in '+f.name+'. Available: '+money(bal(f))+'.';return}
+  var tid=uid(),at=d+'T'+tm;
+  f.tx.push({id:uid(),type:'tout',amount:amt,category:'Transfer',description:'',at:at,peer:t.name,tid:tid});
+  t.tx.push({id:uid(),type:'tin',amount:amt,category:'Transfer',description:'',at:at,peer:f.name,tid:tid});
+  save();render();$('dTr').close();toast(money(amt)+' transferred from '+f.name+' to '+t.name)}
+$('tSave').onclick=submitTr;$('tCancel').onclick=function(){$('dTr').close()};enter('dTr',submitTr);
+
+/* view transactions */
+function openView(a){viewId=a.id;drawView();$('dView').showModal()}
+function drawView(){
+  var a=find(viewId);if(!a)return;
+  $('vTitle').textContent='Transactions · '+a.name;
+  var inc=0,exp=0;a.tx.forEach(function(t){if(t.type==='income')inc+=t.amount;if(t.type==='expense')exp+=t.amount});
+  var s=$('vSum');s.textContent='';[['Income',money(r2(inc))],['Expense',money(r2(exp))],['Balance',money(bal(a))]].forEach(function(x){var d=mk('div',null,x[0]);d.appendChild(mk('b',null,x[1]));s.appendChild(d)});
+  var l=$('vList');l.textContent='';
+  if(!a.tx.length){l.appendChild(mk('div','empty','No transactions yet.'));return}
+  a.tx.slice().sort(function(x,y){return x.at<y.at?1:x.at>y.at?-1:0}).forEach(function(t){
+    var r=mk('div','tx'),m=mk('div','m'),pos=(t.type==='income'||t.type==='tin');
+    m.appendChild(document.createTextNode(t.category||'Uncategorised'));
+    var sm=mk('small',null,fmtAt(t.at)+(t.type==='tout'?' · To '+t.peer:t.type==='tin'?' · From '+t.peer:''));m.appendChild(sm);
+    if(t.description)m.appendChild(mk('small',null,t.description));
+    var am=mk('div','a '+(pos?'in':'out'),(pos?'+':'−')+money(t.amount));
+    var x=mk('button','x','\u00d7');x.type='button';x.setAttribute('aria-label','Delete transaction');
+    x.onclick=function(){confirmBox('Delete transaction?',t.tid?'This transfer is removed from both accounts.':'This changes the balance of '+a.name+'.','Delete',function(){
+      accounts.forEach(function(z){z.tx=z.tx.filter(function(q){return t.tid?q.tid!==t.tid:q.id!==t.id})});save();render();drawView();toast('Transaction deleted')})};
+    r.appendChild(m);r.appendChild(am);r.appendChild(x);l.appendChild(r)})}
+$('vClose').onclick=function(){$('dView').close()};
+
+/* backup / restore / reset */
+$('bDownload').onclick=function(){closeMenus();
+  var blob=new Blob([JSON.stringify({app:'ledgerly',version:2,exportedAt:new Date().toISOString(),accounts:accounts},null,2)],{type:'application/json'});
+  var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ledgerly-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000);toast('Backup downloaded ('+accounts.length+' accounts)')};
+$('bRestore').onclick=function(){closeMenus();$('file').value='';$('file').click()};
+$('file').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();
+  r.onerror=function(){toast('Could not read that file.',true)};
+  r.onload=function(){var data;try{data=JSON.parse(r.result)}catch(e){toast('That file is not valid JSON.',true);return}
+    var arr=Array.isArray(data)?data:(data&&Array.isArray(data.accounts)?data.accounts:null);
+    if(!arr){toast('No accounts found in this file.',true);return}
+    var rs=clean(arr);
+    confirmBox('Restore backup?','This replaces your '+accounts.length+' current account(s) with '+rs.length+' from the file.','Restore',function(){accounts=rs;selId=null;save();render();toast('Restored '+rs.length+' accounts')})};
+  r.readAsText(f)});
+$('bReset').onclick=function(){closeMenus();
+  confirmBox('Reset everything?','This deletes all accounts and transactions and clears caches in this browser. Download a backup first if you need one.','Reset',function(){
+    accounts=[];mem=null;selId=null;try{localStorage.removeItem(KEY);localStorage.removeItem(OLD)}catch(e){}try{sessionStorage.clear()}catch(e){}
+    var jobs=[];try{if(window.caches)jobs.push(caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n)}))}))}catch(e){}
+    try{if(navigator.serviceWorker)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}))}catch(e){}
+    Promise.all(jobs).catch(function(){}).then(function(){render();toast('Reset complete')})})};
+
+accounts=load();render();
+})();
+</script>
+</body>
+</html>
