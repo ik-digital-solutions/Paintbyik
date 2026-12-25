@@ -1,548 +1,1850 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PaintByIK | House Painters in Hyderabad | Interior & Exterior Painting</title>
-<meta name="theme-color" content="#0a1020">
-<meta name="description" content="PaintByIK: home painting, texture and waterproofing in Hyderabad, within 15 km of Charminar. Fixed quotes and a 2-year warranty. Call 8888970214.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Mission Simulator — set goals with deadlines, plan missions, track focus. Works offline and keeps your data in this browser.">
+<meta name="theme-color" content="#f1f6f3" id="theme-color">
+<title>Mission Simulator — Goals, missions &amp; focus</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b6e5f'/%3E%3Cpath d='M17 47V17l15 18 15-18v30' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+/* Set the theme before first paint so there is no flash. */
+(function(){try{var t=localStorage.getItem('mission:theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})();
+</script>
 <style>
+/* ============================================================
+   Mission Simulator — single-file app
+   Design tokens
+   ============================================================ */
 :root{
+  color-scheme:light;
+  --bg:#f1f6f3; --bg-soft:#e7efeb; --card:#ffffff; --card-2:#f7fbf9;
+  --ink:#0f211d; --ink-2:#33473f; --mut:#5e7771;
+  --line:#dde8e3; --line-2:#e9f1ed; --field:#f6faf8;
+  --topbar:rgba(248,251,250,.82);
+  --acc:#0b6e5f; --acc-2:#13a186; --acc-grad:linear-gradient(135deg,#0b6e5f,#16a98c);
+  --acc-soft:rgba(11,110,95,.10); --on-acc:#ffffff; --ring:rgba(11,110,95,.35);
+  --warn:#b45309; --warn-soft:rgba(180,83,9,.11);
+  --danger:#b91c1c; --danger-soft:rgba(185,28,28,.09); --danger-bg:#b91c1c;
+  --ok:#0d766e; --ok-soft:rgba(13,118,110,.10);
+  --info:#0369a1; --info-soft:rgba(3,105,161,.10);
+  --scrim:rgba(7,24,20,.42);
+  --shadow-sm:0 1px 2px rgba(10,40,33,.05);
+  --shadow:0 2px 4px rgba(10,40,33,.04),0 18px 36px -24px rgba(10,40,33,.40);
+  --shadow-lg:0 30px 70px -30px rgba(7,30,25,.55),0 4px 12px rgba(7,30,25,.08);
+  --glow-1:rgba(22,169,140,.16); --glow-2:rgba(56,189,248,.10);
+}
+[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0a1020; --surface:#151b28; --soft:#1d2433; --ink:#e8edf7; --muted:#9ba7bf; --line:#2a3447;
-  --primary:#3b6df0; --primary-dark:#2a55c8; --on-primary:#fff; --accent:#9db9ff; --night:#060b16;
-  --radius:20px; --shadow:0 20px 40px -24px rgba(0,0,0,.7);
+  --bg:#0a1411; --bg-soft:#0f1e19; --card:#10201b; --card-2:#142822;
+  --ink:#e9f4ef; --ink-2:#c6d8d1; --mut:#93aca4;
+  --line:#1e3730; --line-2:#183029; --field:#0c1a16;
+  --topbar:rgba(9,21,17,.80);
+  --acc:#5ed3ba; --acc-2:#2ea88f; --acc-grad:linear-gradient(135deg,#2fa88f,#6adcc3);
+  --acc-soft:rgba(94,211,186,.13); --on-acc:#04231c; --ring:rgba(94,211,186,.35);
+  --warn:#f0b429; --warn-soft:rgba(240,180,41,.14);
+  --danger:#f58a8a; --danger-soft:rgba(245,138,138,.14); --danger-bg:#c53030;
+  --ok:#5eead4; --ok-soft:rgba(94,234,212,.13);
+  --info:#7dd3fc; --info-soft:rgba(125,211,252,.13);
+  --scrim:rgba(2,10,8,.62);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.30);
+  --shadow:0 2px 4px rgba(0,0,0,.25),0 18px 36px -24px rgba(0,0,0,.80);
+  --shadow-lg:0 30px 70px -28px rgba(0,0,0,.85),0 4px 12px rgba(0,0,0,.40);
+  --glow-1:rgba(94,211,186,.12); --glow-2:rgba(56,189,248,.07);
 }
-[data-theme="slate"]{--bg:#0f1115;--surface:#1a1d23;--soft:#242830;--ink:#eceef2;--muted:#9da3b0;--line:#30343d;--primary:#5a6f9c;--primary-dark:#465a85;--accent:#c4cde0;--night:#08090c}
-[data-theme="ocean"]{--bg:#071a24;--surface:#0f2530;--soft:#17323f;--ink:#e6f3f7;--muted:#95b3bf;--line:#234453;--primary:#17788f;--primary-dark:#0f5f73;--accent:#7fd6e8;--night:#04111a}
-[data-theme="indigo"]{--bg:#0e0c24;--surface:#181632;--soft:#221f42;--ink:#ecebff;--muted:#a4a1cc;--line:#32305a;--primary:#6a5cf0;--primary-dark:#5144cc;--accent:#b5adff;--night:#07061a}
 
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;transition:background .3s}
-a{color:inherit;text-decoration:none}
-ul{list-style:none}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.05;letter-spacing:-.025em;font-weight:800}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-.block{padding:84px 0}
-.sec-title{font-size:clamp(2rem,4.4vw,3rem);margin-bottom:12px}
-.sec-sub{color:var(--muted);max-width:540px;margin-bottom:40px;font-size:1.05rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 28px;border-radius:14px;font-weight:600;font-size:1rem;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .2s,background .2s,box-shadow .2s}
-.btn-primary{background:var(--primary);color:var(--on-primary)}
-.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 12px 24px -12px var(--primary)}
-.btn-accent{background:var(--accent);color:var(--night)}
-.btn-accent:hover{transform:translateY(-2px)}
-.btn-ghost{border-color:#ffffff55;color:#fff}
-.btn-ghost:hover{background:#fff;color:var(--night)}
-
-/* Header */
-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px;position:relative}
-.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.35rem;display:flex;align-items:center;gap:9px}
-.logo svg{flex:none;width:32px;height:32px}
-.pic{aspect-ratio:3/2;overflow:hidden;background-color:var(--soft);background-size:cover;background-position:center;position:relative}
-.p1,.photo.pic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%23e8eefc'/%3E%3Crect width='175' height='200' fill='%231d4dff'/%3E%3Crect x='205' y='55' width='70' height='95' rx='6' fill='%23ffd23f'/%3E%3Crect x='55' y='55' width='115' height='34' rx='10' fill='%23fff'/%3E%3Cpath d='M170 72h22v38h-72' stroke='%230c1a33' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Crect x='114' y='108' width='12' height='60' rx='5' fill='%230c1a33'/%3E%3C/svg%3E")}
-.p2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%23d9e6ff'/%3E%3Crect y='150' width='300' height='50' fill='%2392c58a'/%3E%3Crect x='70' y='80' width='160' height='80' fill='%23ffd23f'/%3E%3Cpath d='M55 85L150 30l95 55z' fill='%231d4dff'/%3E%3Crect x='132' y='115' width='36' height='45' rx='3' fill='%230c1a33'/%3E%3Crect x='88' y='100' width='30' height='28' fill='%23fff'/%3E%3Crect x='182' y='100' width='30' height='28' fill='%23fff'/%3E%3C/svg%3E")}
-.p3{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%230c1a33'/%3E%3Cg fill='none' stroke-width='10' stroke-linecap='round'%3E%3Cpath d='M-10 40q40-30 80 0t80 0 80 0 80 0' stroke='%231d4dff'/%3E%3Cpath d='M-10 85q40-30 80 0t80 0 80 0 80 0' stroke='%23ffd23f'/%3E%3Cpath d='M-10 130q40-30 80 0t80 0 80 0 80 0' stroke='%23fff'/%3E%3Cpath d='M-10 175q40-30 80 0t80 0 80 0 80 0' stroke='%231d4dff'/%3E%3C/g%3E%3C/svg%3E")}
-.p4{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Crect width='300' height='200' fill='%23d9f0f5'/%3E%3Cpath d='M150 15c30 45 55 70 55 100a55 55 0 0 1-110 0c0-30 25-55 55-100z' fill='%230e8a9b'/%3E%3Cpath d='M150 80l36 12v30c0 22-15 36-36 43-21-7-36-21-36-43V92z' fill='%23fff'/%3E%3Cpath d='M134 124l12 12 22-26' stroke='%230e8a9b' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.direct li::before{content:none!important}
-.direct a{text-decoration:underline;text-underline-offset:3px}
-.direct b{opacity:.8;font-weight:500;margin-right:6px}
-.area{background:var(--night);color:#fff;text-align:center}
-.area h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:12px}
-.area p{color:#c3cde3;max-width:620px;margin:0 auto 24px}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
-.card:hover .pic img{transform:scale(1.06)}
-.card .in{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
-.photo{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:var(--radius);margin-top:8px;background:var(--soft);box-shadow:var(--shadow)}
-nav ul{display:flex;gap:6px}
-nav a{display:block;padding:9px 15px;border-radius:10px;font-weight:500;font-size:.95rem;color:var(--muted)}
-nav a:hover{background:var(--soft);color:var(--ink)}
-.bar .btn{padding:11px 20px;font-size:.92rem}
-#menu,.burger{display:none}
-.burger{width:44px;height:44px;border-radius:12px;background:var(--soft);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.burger i{display:block;width:18px;height:2px;background:var(--ink);transition:.25s}
-#menu:checked~.burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
-#menu:checked~.burger i:nth-child(2){opacity:0}
-#menu:checked~.burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-
-/* Hero */
-.hero{background:var(--night);color:#fff;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:84px}
-.hero h1{font-size:clamp(2.7rem,7vw,5.2rem);margin-bottom:22px}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero .lead{font-size:1.15rem;color:#c3cde3;max-width:480px;margin-bottom:30px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}
-.ticks{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:.95rem;color:#dfe6f5}
-.ticks li::before{content:"✓";color:var(--accent);margin-right:8px;font-weight:700}
-/* Wall being painted: one-time reveal */
-.wall{position:relative;aspect-ratio:4/5;border-radius:28px;background:#ffffff12;border:1px solid #ffffff22;overflow:hidden;display:flex;flex-direction:column}
-.wall div{flex:1;transform-origin:left;animation:roll 1.1s cubic-bezier(.7,0,.2,1) both;display:flex;align-items:flex-end;padding:16px 20px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.1rem}
-.wall div:nth-child(1){background:var(--primary);animation-delay:.2s}
-.wall div:nth-child(2){background:var(--accent);color:var(--night);animation-delay:.6s}
-.wall div:nth-child(3){background:#fff;color:var(--night);animation-delay:1s}
-@keyframes roll{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-
-/* Stats */
-.strip{background:var(--accent);color:var(--night)}
-.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:26px;padding-bottom:26px}
-.strip strong{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.7rem;line-height:1.1}
-.strip span{font-size:.9rem;font-weight:500}
-
-/* Services */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:0;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
-.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--primary)}
-.card .dot{width:44px;height:44px;border-radius:12px}
-.card:nth-child(1) .dot{background:var(--primary)}
-.card:nth-child(2) .dot{background:var(--accent)}
-.card:nth-child(3) .dot{background:var(--night)}
-.card:nth-child(4) .dot{background:var(--soft);border:2px solid var(--primary)}
-.card h3{font-size:1.35rem}
-.card p{color:var(--muted);font-size:.96rem;flex:1}
-.card a{font-weight:600;color:var(--primary)}
-.card a::after{content:"  ›"}
-
-/* Process */
-.alt{background:var(--soft)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
-.step{background:var(--surface);border-radius:var(--radius);padding:26px;counter-increment:s}
-.step::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--night);color:var(--accent);font-weight:700;margin-bottom:16px}
-.step h3{font-size:1.15rem;margin-bottom:6px}
-.step p{color:var(--muted);font-size:.93rem}
-
-/* Why + FAQ */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.why li{display:flex;gap:14px;margin-bottom:22px}
-.why li::before{content:"";flex:none;width:14px;height:14px;border-radius:4px;background:var(--primary);margin-top:7px}
-.why b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.1rem}
-.why span{color:var(--muted);font-size:.95rem}
-details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
-summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--primary);font-size:1.4rem;line-height:1}
-details[open] summary::after{content:"–"}
-details p{color:var(--muted);margin-top:10px;font-size:.95rem}
-
-/* Quote */
-.quote{background:var(--primary);color:var(--on-primary)}
-.quote-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
-.quote h2{font-size:clamp(2.1rem,4.6vw,3.2rem);margin-bottom:14px}
-.quote p{opacity:.92;max-width:420px}
-.contact-list{margin-top:24px;display:grid;gap:8px;font-weight:600}
-.contact-list li::before{content:"✓ ";color:var(--accent)}
-form{background:var(--surface);color:var(--ink);border-radius:24px;padding:32px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
-.fields{display:grid;gap:16px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label{display:grid;gap:6px;font-weight:600;font-size:.9rem}
-input,select,textarea{font:inherit;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 20%,transparent)}
-textarea{min-height:110px;resize:vertical}
-.agree{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.88rem;color:var(--muted)}
-.agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--primary);flex:none}
-.agree a{color:var(--primary);font-weight:700;text-decoration:underline}
-form .btn{width:100%}
-form .btn[disabled]{opacity:.6;cursor:wait}
-.ok{display:none;text-align:center;padding:34px 10px}
-.ok .tick{width:72px;height:72px;border-radius:50%;background:#1f9d57;color:#fff;font-size:2.2rem;display:grid;place-items:center;margin:0 auto 18px;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
-.ok h3{font-size:1.8rem;margin-bottom:8px}
-.ok p{color:var(--muted);margin:0 auto 20px;max-width:340px}
-.sent .fields{display:none}
-.sent .ok{display:block}
-iframe[name="hidden_iframe"]{display:none}
-
-/* Success toast */
-.toast{position:fixed;left:50%;bottom:24px;z-index:200;transform:translate(-50%,140%);background:#0f6b3a;color:#fff;padding:16px 24px;border-radius:14px;font-weight:600;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.2,1.2,.4,1);max-width:calc(100% - 32px)}
-.toast.show{transform:translate(-50%,0)}
-
-/* Footer */
-footer{background:var(--night);color:#e7ecf8;padding:52px 0 30px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:26px;margin-bottom:28px}
-.foot p{opacity:.7;max-width:320px;font-size:.93rem;margin-top:10px}
-.foot ul{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:flex-start}
-.foot a:hover{color:var(--accent)}
-.themes{display:flex;gap:8px;align-items:center;font-size:.85rem}
-.themes button{width:26px;height:26px;border-radius:50%;border:2px solid #ffffff66;cursor:pointer}
-.copy{border-top:1px solid #ffffff22;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.85rem;opacity:.8}
-
-/* Terms modal */
-.modal{position:fixed;inset:0;z-index:100;background:rgba(5,10,25,.65);display:none;align-items:center;justify-content:center;padding:20px}
-.modal:target{display:flex}
-.sheet{background:var(--surface);color:var(--ink);border-radius:24px;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:34px;position:relative}
-.sheet h2{font-size:1.9rem;margin-bottom:6px}
-.sheet h3{font-family:'Inter',sans-serif;font-size:1rem;letter-spacing:0;margin:18px 0 4px}
-.sheet p,.sheet li{color:var(--muted);font-size:.95rem}
-.sheet li{margin-left:18px;list-style:disc}
-.sheet .x{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:1.3rem}
-
-@media (max-width:900px){
-  .hero-grid,.two,.quote-grid{grid-template-columns:1fr}
-  .wall{aspect-ratio:16/9}.wall div{flex-direction:row}
-  .steps{grid-template-columns:1fr 1fr}
-  .strip .wrap{grid-template-columns:1fr 1fr}
-  .burger{display:flex}
-  .bar>.btn{display:none}
-  nav{position:absolute;left:0;right:0;top:74px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow);display:none}
-  #menu:checked~nav{display:block}
-  nav ul{flex-direction:column}
-  nav a{padding:14px 16px}
+/* ============================================================
+   Base
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;min-height:100dvh;
+  font-family:"Inter","SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.55;color:var(--ink);
+  background-color:var(--bg);
+  background-image:radial-gradient(60rem 30rem at 88% -12%,var(--glow-1),transparent 62%),radial-gradient(46rem 26rem at -10% 2%,var(--glow-2),transparent 58%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
 }
-@media (max-width:560px){
-  .steps,.row{grid-template-columns:1fr}
-  .block{padding:60px 0}
-  form{padding:22px}
-}
-/* No sideways scrolling */
-html,body{max-width:100%;overflow-x:clip}
-.hero-grid>*,.two>*,.quote-grid>*,.row>*,.fields>*,.cards>*,.steps>*,.strip .wrap>*,.foot>*{min-width:0}
-input,select,textarea{min-width:0;max-width:100%}
-h1,h2,h3,p,li,summary,a{overflow-wrap:break-word}
-/* Success banner: fully hidden until the form is sent */
-.toast{opacity:0;visibility:hidden;pointer-events:none;transition:transform .45s cubic-bezier(.2,1.2,.4,1),opacity .3s,visibility 0s .45s}
-.toast.show{opacity:1;visibility:visible;pointer-events:auto;transition:transform .45s cubic-bezier(.2,1.2,.4,1),opacity .3s,visibility 0s}
+body:has(dialog[open]){overflow:hidden}
+h1,h2,h3,h4,p,figure,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+svg{flex:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--card);color:var(--ink);padding:10px 14px;border-radius:0 0 12px 0;font-weight:650}
+.skip:focus{left:0}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-.card a,.agree a,summary::after{color:var(--accent)}
-.agree a{text-decoration-color:var(--accent)}
-/* Our work gallery */
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.shot{margin:0;border-radius:var(--radius);overflow:hidden;background:var(--soft);aspect-ratio:4/3;position:relative;border:1px solid var(--line)}
-.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
-.shot:hover img{transform:scale(1.06)}
-.shot figcaption{position:absolute;left:12px;bottom:12px;background:rgba(6,11,22,.78);color:#fff;font-size:.8rem;font-weight:600;padding:5px 12px;border-radius:999px;backdrop-filter:blur(6px)}
-@media (max-width:720px){.gallery{grid-template-columns:minmax(0,1fr)}}
-/* Colour refresh */
-.hero{background:radial-gradient(800px 460px at 90% -10%,color-mix(in srgb,var(--primary) 60%,transparent),transparent 65%),var(--night)}
-.card{box-shadow:0 1px 0 var(--line)}
-.card:nth-child(4) .dot{background:var(--soft);border-color:var(--primary)}
-.step{border:1px solid var(--line)}
-details[open]{border-color:var(--primary)}
-.quote{background:linear-gradient(160deg,var(--primary),var(--primary-dark))}
-.mbar{display:none}
+/* ============================================================
+   Top bar
+   ============================================================ */
+.topbar{position:sticky;top:0;z-index:40;background:var(--topbar);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+.topbar-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top))}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;background:var(--acc-grad);color:var(--on-acc);font-weight:800;font-size:1.12rem;letter-spacing:.01em;box-shadow:0 10px 20px -10px var(--ring)}
+.brand-text{min-width:0}
+.brand h1{font-size:1.02rem;font-weight:750;letter-spacing:-.015em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tagline{display:none;font-size:.78rem;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:600px){.tagline{display:block}.brand h1{font-size:1.1rem}}
+.top-actions{position:relative;display:flex;align-items:center;gap:8px;flex:none}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);box-shadow:var(--shadow-sm);transition:background .16s ease,color .16s ease,transform .12s ease;-webkit-tap-highlight-color:transparent}
+.icon-btn:hover{background:var(--card-2);color:var(--ink)}
+.icon-btn:active{transform:scale(.96)}
+.popover{position:absolute;top:calc(100% + 10px);right:0;z-index:60;width:min(272px,calc(100vw - 24px));display:grid;gap:2px;padding:7px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow-lg);animation:pop .16s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-5px) scale(.98)}to{opacity:1;transform:none}}
+.menu-item{display:flex;align-items:flex-start;gap:11px;width:100%;padding:10px 11px;border:0;border-radius:12px;background:transparent;text-align:left;color:var(--ink-2);transition:background .14s ease}
+.menu-item:hover{background:var(--bg);color:var(--ink)}
+.menu-item .ic{width:18px;height:18px;margin-top:2px;color:var(--acc)}
+.menu-item span{display:grid;gap:1px;min-width:0}
+.menu-item strong{font-size:.9rem;font-weight:650;letter-spacing:-.005em}
+.menu-item small{font-size:.76rem;color:var(--mut);line-height:1.4}
 
-/* Mobile layout */
-@media (max-width:720px){
-  body{padding-bottom:78px}
-  .wrap{padding:0 16px}
-  .bar{height:62px}
-  nav{top:66px}
-  .block{padding:52px 0}
-  .sec-sub{margin-bottom:26px;font-size:1rem}
-  .hero-grid{padding-top:40px;padding-bottom:48px;gap:30px}
-  .hero h1{font-size:clamp(2.3rem,11.5vw,3.1rem)}
-  .hero .lead{font-size:1.05rem}
-  .hero-cta .btn{flex:1 1 100%}
-  .ticks{gap:6px 18px;font-size:.9rem}
-  .wall{aspect-ratio:auto;height:150px;flex-direction:row;border-radius:20px}
-  .wall div{padding:12px;font-size:.9rem;transform-origin:bottom;animation-name:rise}
-  @keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-  .strip .wrap{gap:14px;padding-top:20px;padding-bottom:20px}
-  .strip strong{font-size:1.35rem}
-  .cards{grid-template-columns:minmax(0,1fr)}
-  .card .in{padding:18px 20px 22px}
-  .steps{grid-template-columns:minmax(0,1fr);gap:12px}
-  .step{padding:20px}
-  .two{gap:44px}
-  .quote-grid{gap:28px}
-  form{padding:20px;border-radius:20px}
-  .btn{min-height:50px}
-  input,select,textarea{font-size:16px;padding:14px}
-  .agree{font-size:.85rem}
-  .foot{gap:22px}
-  .copy{flex-direction:column;gap:6px}
-  .modal{padding:0;align-items:flex-end}
-  .sheet{border-radius:24px 24px 0 0;max-height:92vh;padding:28px 20px calc(24px + env(safe-area-inset-bottom))}
-  .toast{bottom:calc(88px + env(safe-area-inset-bottom));width:calc(100% - 32px);text-align:center}
-  .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -10px 30px -18px rgba(12,26,51,.5)}
-  .mbar a{flex:1;min-height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:600}
-  .mbar a:first-child{background:var(--soft);color:var(--ink)}
-  .mbar a:last-child{background:var(--primary);color:var(--on-primary)}
+/* ============================================================
+   Layout / hero / stats
+   ============================================================ */
+.wrap{max-width:1080px;margin:0 auto;padding:22px 16px 64px}
+@media (min-width:900px){.wrap{padding:30px 24px 72px}}
+.alert{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:15px;background:var(--warn-soft);color:var(--ink-2);font-size:.88rem;line-height:1.5;margin-bottom:16px}
+.alert.danger{background:var(--danger-soft)}
+.alert .ic{width:18px;height:18px;margin-top:2px;color:var(--danger)}
+.alert strong{color:var(--ink);font-weight:700}
+.alert-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hero{margin-bottom:18px}
+.eyebrow{margin:0;font-size:.74rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--acc)}
+.greeting{margin:6px 0 0;font-size:clamp(1.6rem,5vw,2.2rem);font-weight:780;letter-spacing:-.03em;line-height:1.12}
+.hero-sub{margin:8px 0 0;max-width:56ch;font-size:.93rem;color:var(--mut);line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:4px}
+@media (min-width:680px){.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.stat{position:relative;display:grid;gap:2px;padding:13px 14px;border:1px solid var(--line);border-radius:17px;background:var(--card);box-shadow:var(--shadow-sm);overflow:hidden}
+.stat .label{padding-right:36px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.stat .value{font-size:clamp(1.15rem,4.6vw,1.5rem);font-weight:760;letter-spacing:-.02em;line-height:1.3;font-variant-numeric:tabular-nums}
+.stat .hint{font-size:.76rem;color:var(--mut);line-height:1.4}
+.stat-icon{position:absolute;top:11px;right:11px;width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:var(--acc-soft);color:var(--acc)}
+.stat-icon .ic{width:16px;height:16px}
+.stat.warn .stat-icon{background:var(--warn-soft);color:var(--warn)}
+.stat.info .stat-icon{background:var(--info-soft);color:var(--info)}
+
+/* ============================================================
+   Tabs / toolbar / chips / grid / empty
+   ============================================================ */
+.tabsbar{display:flex;justify-content:center;margin:20px 0 16px}
+.seg{display:flex;gap:4px;width:100%;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:var(--shadow-sm)}
+.tabsbar .seg{max-width:420px}
+.seg-btn{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 12px;border:0;border-radius:999px;background:transparent;color:var(--mut);font-size:.93rem;font-weight:650;letter-spacing:-.005em;transition:background .18s ease,color .18s ease,transform .12s ease}
+.seg-btn:hover{color:var(--ink)}
+.seg-btn[aria-selected="true"]{background:var(--acc-grad);color:var(--on-acc);box-shadow:0 12px 22px -14px var(--ring)}
+.seg-btn .ic{width:17px;height:17px}
+.seg-btn .count{padding:1px 7px;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-size:.74rem;font-weight:750;font-variant-numeric:tabular-nums;line-height:1.5}
+.seg-btn[aria-selected="true"] .count{background:rgba(255,255,255,.22);color:inherit}
+.panel{display:grid;gap:14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{position:relative;display:block;flex:1 1 100%;min-width:0}
+.search>.ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mut);pointer-events:none}
+.search>.input{padding-left:42px}
+.toolbar .select{flex:1 1 160px;min-width:0}
+.toolbar .btn.primary{flex:1 1 auto}
+@media (min-width:640px){
+  .search{flex:1 1 220px}
+  .toolbar .select{flex:0 0 auto}
+  .toolbar .btn.primary{flex:0 0 auto}
 }
-@media (max-width:380px){
-  .logo{font-size:1.15rem}
-  .strip .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-2);font-size:.87rem;font-weight:650;transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s ease}
+.chip:hover{background:var(--card-2)}
+.chip:active{transform:scale(.97)}
+.chip .n{font-size:.76em;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--acc-grad);border-color:transparent;color:var(--on-acc);box-shadow:0 10px 20px -14px var(--ring)}
+.chip[aria-pressed="true"] .n{color:inherit;opacity:.85}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+@media (min-width:740px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1060px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.empty{grid-column:1/-1;display:grid;justify-items:center;gap:10px;padding:36px 20px;text-align:center;border:1px dashed var(--line);border-radius:20px;background:var(--card);color:var(--mut)}
+.empty-icon{width:56px;height:56px;display:grid;place-items:center;border-radius:18px;background:var(--acc-soft);color:var(--acc)}
+.empty-icon .ic{width:26px;height:26px}
+.empty h3{margin:2px 0 0;font-size:1.08rem;font-weight:720;letter-spacing:-.015em;color:var(--ink)}
+.empty p{max-width:44ch;font-size:.9rem;line-height:1.55}
+.empty-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+
+/* ============================================================
+   Cards
+   ============================================================ */
+.card{position:relative;display:flex;flex-direction:column;gap:11px;padding:16px 16px 16px 19px;border:1px solid var(--line);border-radius:19px;background:var(--card);box-shadow:var(--shadow-sm);transition:box-shadow .2s ease,transform .2s ease}
+@media (hover:hover){.card:hover{box-shadow:var(--shadow)}}
+.card::before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:4px;border-radius:0 4px 4px 0;background:var(--acc)}
+.card.goal.urgent::before{background:var(--warn)}
+.card.goal.overdue::before{background:var(--danger)}
+.card.mission.st-pending::before{background:var(--info)}
+.card.mission.st-paused::before{background:var(--warn)}
+.card.mission.st-completed::before{background:var(--mut)}
+.card.mission.st-completed{background:var(--card-2)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px}
+.card-title{margin:0;font-size:1.05rem;font-weight:720;letter-spacing:-.015em;line-height:1.3;overflow-wrap:anywhere}
+.card-desc{font-size:.9rem;line-height:1.55;color:var(--mut);white-space:pre-wrap;overflow-wrap:anywhere}
+.card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:2px}
+
+.pill{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 10px;border-radius:999px;font-size:.75rem;font-weight:700;letter-spacing:.005em;line-height:1.45;background:var(--acc-soft);color:var(--acc);white-space:nowrap}
+.pill .ic{width:13px;height:13px}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.danger{background:var(--danger-soft);color:var(--danger)}
+.pill.info{background:var(--info-soft);color:var(--info)}
+.pill.mut{background:var(--bg);color:var(--mut)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.pill.ok .dot{animation:blip 1.5s ease-in-out infinite}
+@keyframes blip{0%,100%{opacity:1}50%{opacity:.25}}
+
+.menu{position:relative;flex:none}
+.menu>summary{list-style:none;width:36px;height:36px;display:grid;place-items:center;border-radius:11px;color:var(--mut);cursor:pointer;transition:background .14s ease,color .14s ease}
+.menu>summary::-webkit-details-marker{display:none}
+.menu>summary:hover,.menu[open]>summary{background:var(--bg);color:var(--ink)}
+.menu-pop{position:absolute;right:0;top:calc(100% + 4px);z-index:30;display:grid;gap:2px;min-width:172px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow-lg);animation:pop .14s ease-out}
+.menu-pop button{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:0;border-radius:10px;background:transparent;color:var(--ink-2);font-size:.89rem;font-weight:620;text-align:left;white-space:nowrap}
+.menu-pop button:hover{background:var(--bg);color:var(--ink)}
+.menu-pop button.danger{color:var(--danger)}
+.menu-pop .ic{width:17px;height:17px}
+
+.note{display:flex;align-items:flex-start;gap:8px;margin:0;padding:9px 11px;border-radius:13px;background:var(--bg);color:var(--ink-2);font-size:.85rem;font-weight:600;line-height:1.5}
+.note .ic{width:16px;height:16px;margin-top:2px;color:var(--acc)}
+.note.warn{background:var(--warn-soft);color:var(--ink-2)}
+.note.warn .ic{color:var(--warn)}
+.note.danger{background:var(--danger-soft);color:var(--ink-2)}
+.note.danger .ic{color:var(--danger)}
+
+.meter{display:grid;gap:6px;min-width:0}
+.bar{height:8px;border-radius:999px;background:var(--bg-soft);overflow:hidden}
+.bar>span{display:block;height:100%;width:0;border-radius:999px;background:var(--acc-grad);transition:width .5s ease}
+.bar.warn>span{background:linear-gradient(90deg,#b45309,#eab308)}
+.bar.danger>span{background:linear-gradient(90deg,var(--danger-bg),#ef4444)}
+.bar.gold>span{background:linear-gradient(90deg,#b45309,#f59e0b)}
+.meter-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:.75rem;color:var(--mut);line-height:1.45}
+.meter-meta strong{font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+[data-live]{font-variant-numeric:tabular-nums}
+
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.fact{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:var(--bg);color:var(--mut);font-size:.77rem;font-weight:650;line-height:1.5;white-space:nowrap}
+.fact .ic{width:14px;height:14px}
+.fact strong{font-weight:750;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.fact.danger{background:var(--danger-soft);color:var(--danger)}
+.fact.danger strong{color:inherit}
+.fact.accent{background:var(--acc-soft);color:var(--acc)}
+.fact.accent strong{color:inherit}
+
+.money{display:grid;gap:8px;padding:12px;border-radius:15px;background:var(--acc-soft)}
+.money-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:.85rem;color:var(--ink-2)}
+.money-label{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.money-label .ic{width:15px;height:15px;color:var(--acc)}
+.money-label strong{font-weight:750;color:var(--ink);font-variant-numeric:tabular-nums}
+.money-pct{font-size:.8rem;font-weight:750;color:var(--acc);font-variant-numeric:tabular-nums}
+.money .bar{background:rgba(127,127,127,.18)}
+.plan{margin:0;font-size:.82rem;line-height:1.5;color:var(--ink-2);font-weight:600}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 16px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font-size:.94rem;font-weight:650;letter-spacing:-.005em;line-height:1.2;text-decoration:none;transition:transform .12s ease,background .16s ease,box-shadow .16s ease,color .16s ease,border-color .16s ease;-webkit-tap-highlight-color:transparent;user-select:none}
+.btn:hover{background:var(--card-2)}
+.btn:active{transform:scale(.975)}
+.btn .ic{width:18px;height:18px}
+.btn.primary{background:var(--acc-grad);border-color:transparent;color:var(--on-acc);box-shadow:0 12px 24px -14px var(--ring)}
+.btn.primary:hover{background:var(--acc-grad);filter:brightness(1.05)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--acc)}
+.btn.ghost:hover{background:var(--acc-soft)}
+.btn.danger{color:var(--danger)}
+.btn.danger:hover{background:var(--danger-soft)}
+.btn.success{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.btn.success:hover{background:var(--ok-soft);filter:brightness(1.04)}
+.btn.danger-solid{background:var(--danger-bg);border-color:transparent;color:#fff;box-shadow:0 12px 24px -16px rgba(185,28,28,.6)}
+.btn.danger-solid:hover{background:var(--danger-bg);filter:brightness(1.07)}
+.btn.sm{min-height:38px;padding:8px 12px;border-radius:11px;font-size:.85rem;gap:6px}
+.btn.sm .ic{width:16px;height:16px}
+@media (max-width:640px){.btn.sm{min-height:42px}}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ============================================================
+   Forms
+   ============================================================ */
+.field{display:grid;gap:7px;min-width:0}
+.field>.label{font-size:.8rem;font-weight:650;letter-spacing:.01em;color:var(--ink-2)}
+.field>.label em{font-style:normal;font-weight:500;color:var(--mut)}
+.input{width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:var(--field);color:var(--ink);font-size:1rem;line-height:1.4;-webkit-appearance:none;appearance:none;transition:border-color .16s ease,box-shadow .16s ease,background .16s ease}
+.input::placeholder{color:var(--mut);opacity:.78}
+.input:focus{outline:none;border-color:var(--acc);background:var(--card);box-shadow:0 0 0 3px var(--acc-soft)}
+.input:disabled{opacity:.55;cursor:not-allowed}
+textarea.input{min-height:88px;resize:vertical;line-height:1.5}
+.select{position:relative;display:flex;align-items:center;min-width:0}
+.select>.input{padding-right:38px;cursor:pointer}
+.select>.ic{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--mut);pointer-events:none}
+.switch{display:flex;align-items:center;gap:11px;font-size:.92rem;font-weight:620;color:var(--ink-2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.switch input{-webkit-appearance:none;appearance:none;flex:none;width:46px;height:28px;margin:0;border:0;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background .18s ease}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .18s ease}
+.switch input:checked{background:var(--acc)}
+.switch input:checked::after{transform:translateX(18px)}
+.reveal{display:grid;gap:14px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.preview{display:block;margin:0;padding:10px 12px;border-radius:12px;background:var(--acc-soft);color:var(--acc);font-size:.85rem;font-weight:650;line-height:1.5}
+.preview:empty{display:none}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:359px){.form-row{grid-template-columns:1fr}}
+.seg-field{display:flex;gap:4px;width:100%;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.seg-opt{position:relative;flex:1;min-width:0}
+.seg-opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg-opt span{display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 10px;border-radius:999px;color:var(--mut);font-size:.89rem;font-weight:650;text-align:center;transition:background .16s ease,color .16s ease}
+.seg-opt input:checked+span{background:var(--card);color:var(--ink);box-shadow:var(--shadow-sm)}
+.seg-opt input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+
+/* ============================================================
+   Dialogs (centered on desktop, bottom sheet on phones)
+   ============================================================ */
+dialog.modal{border:0;padding:0;margin:auto;width:min(560px,calc(100vw - 28px));max-width:none;max-height:none;overflow:visible;background:transparent;color:var(--ink)}
+dialog.modal::backdrop{background:var(--scrim);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+dialog.modal[open]{animation:sheet-in .22s cubic-bezier(.2,.9,.3,1)}
+@keyframes sheet-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.sheet{display:flex;flex-direction:column;max-height:min(88vh,880px);max-height:min(88dvh,880px);overflow:hidden;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--shadow-lg)}
+.grabber{display:none}
+.sheet-head{display:flex;align-items:flex-start;gap:12px;padding:18px 18px 12px}
+.sheet-heading{flex:1;min-width:0}
+.sheet-head h2{margin:0;font-size:1.14rem;font-weight:760;letter-spacing:-.02em;line-height:1.3;overflow-wrap:anywhere}
+.sheet-head p{margin:4px 0 0;font-size:.85rem;line-height:1.5;color:var(--mut);overflow-wrap:anywhere}
+.sheet-head .icon-btn{background:var(--bg);box-shadow:none;border-color:transparent}
+.sheet-body{display:grid;align-content:start;gap:14px;padding:4px 18px 18px;overflow-y:auto;overscroll-behavior:contain}
+.sheet-foot{display:flex;gap:10px;justify-content:flex-end;padding:14px 18px;padding-bottom:calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.confirm-text{margin:0;font-size:.93rem;line-height:1.6;color:var(--ink-2);overflow-wrap:anywhere}
+.view-desc{margin:0;font-size:.94rem;line-height:1.6;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+.kv-list{display:grid}
+.kv{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.88rem;line-height:1.5}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--mut);flex:none}
+.kv strong{font-weight:660;text-align:right;overflow-wrap:anywhere}
+@media (max-width:600px){
+  dialog.modal{margin:auto auto 0;width:100%}
+  dialog.modal[open]{animation:sheet-up .26s cubic-bezier(.2,.9,.3,1)}
+  @keyframes sheet-up{from{opacity:.6;transform:translateY(4%)}to{opacity:1;transform:none}}
+  .sheet{max-height:92vh;max-height:92dvh;border-radius:24px 24px 0 0;border-bottom:0}
+  .grabber{display:block;width:40px;height:4px;margin:9px auto 0;border-radius:999px;background:var(--line);flex:none}
+  .sheet-head{padding:12px 16px 10px}
+  .sheet-body{padding:4px 16px 16px}
+  .sheet-foot{padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .sheet-foot .btn{flex:1}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+
+/* ============================================================
+   Toasts / footer
+   ============================================================ */
+.toasts{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:100;display:grid;gap:8px;justify-items:center;width:min(92vw,430px);transform:translateX(-50%);pointer-events:none}
+.toast{display:flex;align-items:center;gap:9px;max-width:100%;padding:11px 15px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:.89rem;font-weight:650;line-height:1.45;box-shadow:var(--shadow-lg);animation:toast-in .22s ease-out;transition:opacity .22s ease,transform .22s ease}
+.toast .ic{width:17px;height:17px}
+.toast.error{background:#b91c1c;color:#fff}
+.toast.warn{background:#b45309;color:#fff}
+.toast.out{opacity:0;transform:translateY(6px)}
+@keyframes toast-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.foot{margin-top:30px;text-align:center;font-size:.8rem;line-height:1.6;color:var(--mut)}
+.noscript{padding:16px;border-radius:14px;background:var(--warn-soft);color:var(--ink-2);font-size:.9rem}
 </style>
-<script>function imgNext(i){var a=(i.dataset.alt||"").split("|").filter(Boolean);if(a.length){i.src=a.shift();i.dataset.alt=a.join("|")}else{i.remove()}}</script>
 </head>
 <body>
 
-<header>
-  <div class="wrap bar">
-    <a href="#top" class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="22" height="9" rx="3" fill="var(--primary)"/><path d="M25 8.5h2.5a1.5 1.5 0 0 1 1.5 1.5v4a2 2 0 0 1-2 2H15v3.5" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.5" y="19" width="5" height="9" rx="2" fill="var(--accent)"/></svg>PaintBy<span style="color:var(--primary)">IK</span></a>
-    <input type="checkbox" id="menu" aria-label="Toggle menu">
-    <label for="menu" class="burger" aria-label="Menu"><i></i><i></i><i></i></label>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#work">Gallery</a></li>
-        <li><a href="#process">How it works</a></li>
-        <li><a href="#why">Why us</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#quote">Contact</a></li>
-      </ul>
-    </nav>
-    <a href="#quote" class="btn btn-primary">Get free quote</a>
+<!-- ============ icon sprite ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><path d="M12 5h.01M12 12h.01M12 19h.01"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 8 5-5 5 5"/><path d="M12 3v12"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/><path d="M23 4v6h-6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3 9"/><path d="M3 4v5h5"/></symbol>
+  <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M6 3h12M6 8h12M6 13h4"/><path d="M9 13c6.7 0 6.7-10 0-10"/><path d="m6 13 8.5 8"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ============ top bar ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">M</div>
+      <div class="brand-text">
+        <h1>Mission Simulator</h1>
+        <p class="tagline">Goals, missions &amp; focus — all in this browser</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch theme" title="Theme">
+        <svg class="ic" aria-hidden="true"><use href="#i-moon"></use></svg>
+      </button>
+      <button type="button" class="icon-btn" id="menu-btn" aria-label="Backup and settings" aria-expanded="false" aria-controls="appmenu" aria-haspopup="true">
+        <svg class="ic" aria-hidden="true"><use href="#i-dots"></use></svg>
+      </button>
+      <div class="popover" id="appmenu" hidden>
+        <button type="button" class="menu-item" id="action-download">
+          <svg class="ic" aria-hidden="true"><use href="#i-download"></use></svg>
+          <span><strong>Download backup</strong><small>Save goals &amp; missions as a .json file</small></span>
+        </button>
+        <button type="button" class="menu-item" id="action-restore">
+          <svg class="ic" aria-hidden="true"><use href="#i-upload"></use></svg>
+          <span><strong>Restore from backup</strong><small>Replace your data from a backup file</small></span>
+        </button>
+        <button type="button" class="menu-item" id="action-clear">
+          <svg class="ic" aria-hidden="true"><use href="#i-refresh"></use></svg>
+          <span><strong>Clear cache</strong><small>Free cached files — your data stays</small></span>
+        </button>
+      </div>
+      <input type="file" id="file-input" accept=".json,application/json" hidden>
+    </div>
   </div>
 </header>
 
-<main id="top">
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Walls that look <em>brand new.</em></h1>
-      <p class="lead">Interior and exterior house painting, texture finishes and waterproofing. Fixed price, tidy crews, 2-year warranty.</p>
-      <div class="hero-cta">
-        <a href="#quote" class="btn btn-accent">Get a free quote</a>
-        <a href="#services" class="btn btn-ghost">See services</a>
+<!-- ============ main ============ -->
+<main class="wrap" id="main">
+  <noscript><p class="noscript">Mission Simulator needs JavaScript to run. Please enable it and reload this page.</p></noscript>
+
+  <div id="storage-alert" class="alert danger" role="status" hidden></div>
+
+  <section class="hero" aria-labelledby="greeting">
+    <p class="eyebrow" id="today-label"></p>
+    <h2 class="greeting" id="greeting">Hello.</h2>
+    <p class="hero-sub" id="overview-sub"></p>
+  </section>
+
+  <section class="stats" id="stats" aria-label="Overview"></section>
+
+  <div class="tabsbar">
+    <div class="seg tablist" role="tablist" aria-label="Goals and missions">
+      <button type="button" class="seg-btn tab" role="tab" id="tab-goals" aria-controls="panel-goals" aria-selected="true" data-tab="goals">
+        <svg class="ic" aria-hidden="true"><use href="#i-target"></use></svg><span>Goals</span><span class="count" id="count-goals">0</span>
+      </button>
+      <button type="button" class="seg-btn tab" role="tab" id="tab-missions" aria-controls="panel-missions" aria-selected="false" tabindex="-1" data-tab="missions">
+        <svg class="ic" aria-hidden="true"><use href="#i-flag"></use></svg><span>Missions</span><span class="count" id="count-missions">0</span>
+      </button>
+    </div>
+  </div>
+
+  <section class="panel" id="panel-goals" role="tabpanel" aria-labelledby="tab-goals">
+    <div class="toolbar">
+      <label class="search">
+        <span class="sr-only">Search goals</span>
+        <svg class="ic" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input class="input" type="search" id="goal-search" placeholder="Search goals" autocomplete="off">
+      </label>
+      <div class="select">
+        <label class="sr-only" for="goal-sort">Sort goals</label>
+        <select class="input" id="goal-sort">
+          <option value="deadline-asc">Soonest first</option>
+          <option value="deadline-desc">Latest first</option>
+          <option value="title">Title A–Z</option>
+        </select>
+        <svg class="ic" aria-hidden="true"><use href="#i-chevron"></use></svg>
       </div>
-      <ul class="ticks"><li>Fixed quotes</li><li>2-year warranty</li><li>Within 15 km of Charminar</li></ul>
+      <button type="button" class="btn primary" id="add-goal">
+        <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg>Add goal
+      </button>
     </div>
-    <div class="wall" aria-hidden="true">
-      <div>Interior</div><div>Texture</div><div>Exterior</div>
-    </div>
-  </div>
-</section>
+    <div id="goal-alert" class="alert danger" role="status" hidden></div>
+    <div class="grid" id="goal-list"></div>
+  </section>
 
-<div class="strip">
-  <div class="wrap">
-    <div><strong>2 years</strong><span>Written warranty</span></div>
-    <div><strong>Fixed price</strong><span>No surprise costs</span></div>
-    <div><strong>24 hours</strong><span>Quote response</span></div>
-    <div><strong>Free</strong><span>Site visit</span></div>
-  </div>
-</div>
-
-<section class="block" id="services">
-  <div class="wrap">
-    <h2 class="sec-title">What we paint</h2>
-    <p class="sec-sub">Pick a service and we'll send a fixed quote after a free site visit.</p>
-    <div class="cards">
-      <article class="card"><div class="pic p1" role="img" aria-label="Paint roller on an interior wall"><img src="https://raw.githubusercontent.com/ik-digital-solutions/Paintbyik/refs/heads/main/images.jpeg" alt="" referrerpolicy="no-referrer" loading="lazy" data-alt="images/interior-wall.jpeg|https://images.unsplash.com/photo-1717281234297-3def5ae3eee1?fm=jpg&q=70&w=800&auto=format&fit=crop|https://images.unsplash.com/photo-1745665777586-09381ba528d6?fm=jpg&q=70&w=800&auto=format&fit=crop|https://images.unsplash.com/photo-1599619585752-c3edb42a414c?fm=jpg&q=70&w=800&auto=format&fit=crop|https://images.unsplash.com/photo-1652829069862-87874e119527?fm=jpg&q=70&w=800&auto=format&fit=crop|https://images.unsplash.com/photo-1679018179962-06922435f6bc?fm=jpg&q=70&w=800&auto=format&fit=crop|https://images.unsplash.com/photo-1675191863404-e1db618d6655?fm=jpg&q=70&w=800&auto=format&fit=crop|https://images.pexels.com/photos/5583116/pexels-photo-5583116.jpeg?auto=compress&cs=tinysrgb&w=800" onerror="imgNext(this)"></div><div class="in"><h3>Interior painting</h3><p>Walls, ceilings, doors and trims. Crack filling, putty and primer included.</p><a href="#quote" data-service="Interior Painting">Book this service</a></div></article>
-      <article class="card"><div class="pic p2" role="img" aria-label="Painted house exterior"><img src="https://raw.githubusercontent.com/ik-digital-solutions/Paintbyik/refs/heads/main/images%20(1).jpeg" alt="" referrerpolicy="no-referrer" loading="lazy" data-alt="images/exterior-porch.jpeg|https://images.unsplash.com/photo-1776269077163-e26abbc6189d?fm=jpg&q=70&w=800&auto=format&fit=crop|https://images.unsplash.com/photo-1794316174850-4128ddff4fb8?fm=jpg&q=70&w=800&auto=format&fit=crop|https://images.unsplash.com/photo-1734475318787-b2b737296469?fm=jpg&q=70&w=800&auto=format&fit=crop|https://images.pexels.com/photos/5583126/pexels-photo-5583126.jpeg?auto=compress&cs=tinysrgb&w=800" onerror="imgNext(this)"></div><div class="in"><h3>Exterior painting</h3><p>Weather-resistant coats that protect your home from sun and rain.</p><a href="#quote" data-service="Exterior Painting">Book this service</a></div></article>
-      <article class="card"><div class="pic p3" role="img" aria-label="Textured designer wall pattern"><img src="https://images.unsplash.com/photo-1768839725085-829e6ac7ac26?fm=jpg&q=70&w=800&auto=format&fit=crop" alt="" referrerpolicy="no-referrer" loading="lazy" data-alt="https://images.unsplash.com/photo-1663505819040-00bbd0814fab?fm=jpg&q=70&w=800&auto=format&fit=crop|https://images.pexels.com/photos/6764282/pexels-photo-6764282.jpeg?auto=compress&cs=tinysrgb&w=800|https://images.pexels.com/photos/5482138/pexels-photo-5482138.jpeg?auto=compress&cs=tinysrgb&w=800" onerror="imgNext(this)"></div><div class="in"><h3>Texture & designer walls</h3><p>Feature walls, stencils and textured finishes for living rooms and bedrooms.</p><a href="#quote" data-service="Texture & Designer Walls">Book this service</a></div></article>
-      <article class="card"><div class="pic p4" role="img" aria-label="Waterproof shield on a water drop"><img src="https://images.unsplash.com/photo-1786295866839-d17f879c65cd?fm=jpg&q=70&w=800&auto=format&fit=crop" alt="" referrerpolicy="no-referrer" loading="lazy" data-alt="https://images.unsplash.com/photo-1594988930347-30d449190da0?fm=jpg&q=70&w=800&auto=format&fit=crop|https://images.unsplash.com/photo-1786295866836-2949bbd847cd?fm=jpg&q=70&w=800&auto=format&fit=crop|https://images.unsplash.com/photo-1778342259272-142fa3f81859?fm=jpg&q=70&w=800&auto=format&fit=crop|https://images.pexels.com/photos/6764289/pexels-photo-6764289.jpeg?auto=compress&cs=tinysrgb&w=800" onerror="imgNext(this)"></div><div class="in"><h3>Waterproofing</h3><p>Terrace, bathroom and wall seepage treatment that stops damp at the source.</p><a href="#quote" data-service="Waterproofing">Book this service</a></div></article>
+  <section class="panel" id="panel-missions" role="tabpanel" aria-labelledby="tab-missions" hidden>
+    <div class="toolbar">
+      <label class="search">
+        <span class="sr-only">Search missions</span>
+        <svg class="ic" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input class="input" type="search" id="mission-search" placeholder="Search missions" autocomplete="off">
+      </label>
+      <button type="button" class="btn primary" id="add-mission">
+        <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg>Create mission
+      </button>
     </div>
-  </div>
-</section>
+    <div class="chips" id="mission-filters" role="group" aria-label="Filter missions by status"></div>
+    <div id="mission-alert" class="alert danger" role="status" hidden></div>
+    <div class="grid" id="mission-list"></div>
+  </section>
 
-<section class="block" id="work">
-  <div class="wrap">
-    <h2 class="sec-title">Painting in action</h2>
-    <p class="sec-sub">Interior, exterior and ceiling work, done with proper prep and clean finishing.</p>
-    <div class="gallery">
-      <figure class="shot"><img src="https://raw.githubusercontent.com/ik-digital-solutions/Paintbyik/refs/heads/main/images.jpeg" alt="Interior wall painting" loading="lazy" style="object-position:50% 50%" data-alt="images/interior-wall.jpeg" onerror="imgNext(this)"><figcaption>Interior wall painting</figcaption></figure>
-      <figure class="shot"><img src="https://raw.githubusercontent.com/ik-digital-solutions/Paintbyik/refs/heads/main/images%20(1).jpeg" alt="Exterior and porch painting" loading="lazy" style="object-position:50% 40%" data-alt="images/exterior-porch.jpeg" onerror="imgNext(this)"><figcaption>Exterior and porch painting</figcaption></figure>
-      <figure class="shot"><img src="https://raw.githubusercontent.com/ik-digital-solutions/Paintbyik/refs/heads/main/images%20(2).jpeg" alt="Ceiling and wall finishing" loading="lazy" style="object-position:50% 28%" data-alt="images/ceiling-ladder.jpeg" onerror="imgNext(this)"><figcaption>Ceiling and wall finishing</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="block alt" id="process">
-  <div class="wrap">
-    <h2 class="sec-title">From enquiry to finished walls</h2>
-    <p class="sec-sub">Four steps, and you know the price before we start.</p>
-    <div class="steps">
-      <div class="step"><h3>Send your details</h3><p>Fill the short form below. We reply within 24 hours.</p></div>
-      <div class="step"><h3>Free site visit</h3><p>We measure, check wall condition and suggest finishes.</p></div>
-      <div class="step"><h3>Fixed quote</h3><p>One written price covering paint, labour and prep.</p></div>
-      <div class="step"><h3>Paint and handover</h3><p>We cover, paint, clean up and walk through it with you.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="why">
-  <div class="wrap two">
-    <div>
-      <h2 class="sec-title">Why homeowners choose us</h2>
-      <p class="sec-sub">Clear pricing, careful crews, and work that lasts.</p>
-      <ul class="why">
-        <li><div><b>Prices that don't change</b><span>The quote you accept is the price you pay.</span></div></li>
-        <li><div><b>Your home stays clean</b><span>Floors, furniture and fittings are covered before work starts.</span></div></li>
-        <li><div><b>2-year warranty</b><span>Peeling or flaking from workmanship is repainted free.</span></div></li>
-        <li><div><b>Proper surface prep</b><span>Cracks, damp and old paint are treated before the first coat.</span></div></li>
-      </ul>
-      <div class="pic photo" role="img" aria-label="Painter rolling paint onto a wall"><img src="https://images.unsplash.com/photo-1742900280861-32bed068938b?fm=jpg&q=70&w=800&auto=format&fit=crop" alt="" referrerpolicy="no-referrer" loading="lazy" data-alt="https://images.pexels.com/photos/7218006/pexels-photo-7218006.jpeg?auto=compress&cs=tinysrgb&w=800|https://images.unsplash.com/photo-1613844044163-1ad2f2d0b152?fm=jpg&q=70&w=800&auto=format&fit=crop|https://images.unsplash.com/photo-1706721629960-267c99369d68?fm=jpg&q=70&w=800&auto=format&fit=crop" onerror="imgNext(this)"></div>
-    </div>
-    <div id="faq">
-      <h2 class="sec-title">Common questions</h2>
-      <p class="sec-sub">Anything else? Ask in the form below.</p>
-      <details><summary>How long does a 2-bedroom flat take?</summary><p>Usually 4 to 6 working days, depending on wall condition and finish.</p></details>
-      <details><summary>Do I need to move furniture?</summary><p>No. We move and cover it, then put it back when the job is done.</p></details>
-      <details><summary>Is the site visit really free?</summary><p>Yes. There is no charge and no obligation to book.</p></details>
-      <details><summary>What does the warranty cover?</summary><p>Peeling, flaking and blistering caused by workmanship. See the terms for details.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="block area" id="area">
-  <div class="wrap">
-    <h2>We serve all areas within 15 km of Charminar</h2>
-    <p>PaintByIK paints homes across Hyderabad, from the Old City to the surrounding neighbourhoods. Not sure if your area is covered? Call us and we'll confirm.</p>
-    <a class="btn btn-accent" href="tel:+918888970214">Call 8888970214</a>
-  </div>
-</section>
-
-<section class="block quote" id="quote">
-  <div class="wrap quote-grid">
-    <div>
-      <h2>Get your free quote</h2>
-      <p>Tell us what you need. Your details reach our team instantly and we call you within 24 hours.</p>
-      <ul class="contact-list direct">
-        <li><b>Call</b><a href="tel:+918888970214">8888970214</a></li>
-        <li><b>Email</b><a href="mailto:ik7758885028@gmail.com">ik7758885028@gmail.com</a></li>
-        <li><b>Address</b>Hyderabad, Telangana</li>
-        <li><b>Area</b>Within 15 km of Charminar</li>
-      </ul>
-    </div>
-
-    <div id="formbox">
-      <form id="quoteForm" method="POST" target="hidden_iframe"
-        action="https://docs.google.com/forms/d/e/1FAIpQLSdY3GuZwfVySxy--KLYTrzapCc5yC2vClmFVjw0PD-b0CO2ZA/formResponse">
-        <div class="fields">
-          <div class="row">
-            <label>Name
-              <input type="text" name="entry.550721054" placeholder="Your full name" required autocomplete="name"></label>
-            <label>Phone
-              <input type="tel" name="entry.914831573" placeholder="Mobile number" required autocomplete="tel" pattern="[0-9+\s\-]{8,15}"></label>
-          </div>
-          <label>Email
-            <input type="email" name="entry.1937999209" placeholder="you@example.com" required autocomplete="email"></label>
-          <label>Service
-            <select name="entry.94678490" id="service" required>
-              <option value="" disabled selected>Choose a service</option>
-              <option>Interior Painting</option>
-              <option>Exterior Painting</option>
-              <option>Texture & Designer Walls</option>
-              <option>Waterproofing</option>
-              <option>Other</option>
-            </select></label>
-          <label>Message
-            <textarea name="entry.75927326" placeholder="Tell us about your space, size and timing"></textarea></label>
-          <label class="agree">
-            <input type="checkbox" required>
-            <span>I agree to the <a href="#terms">Terms & Conditions</a> and to being contacted about my enquiry.</span>
-          </label>
-          <button class="btn btn-primary" type="submit" id="send">Send my request</button>
-        </div>
-        <div class="ok" role="status" aria-live="polite">
-          <div class="tick">✓</div>
-          <h3>Your request is received</h3>
-          <p>Thank you. We'll call you within 24 hours to book your free site visit.</p>
-          <button class="btn btn-primary" type="button" id="again">Send another request</button>
-        </div>
-      </form>
-      <iframe name="hidden_iframe" id="hidden_iframe" title="Form submission"></iframe>
-    </div>
-  </div>
-</section>
+  <footer class="foot">
+    <p>Everything is stored privately in this browser. No account, no cloud, no tracking.</p>
+  </footer>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <a href="#top" class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="22" height="9" rx="3" fill="var(--accent)"/><path d="M25 8.5h2.5a1.5 1.5 0 0 1 1.5 1.5v4a2 2 0 0 1-2 2H15v3.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.5" y="19" width="5" height="9" rx="2" fill="#fff"/></svg>PaintBy<span style="color:var(--accent)">IK</span></a>
-        <p>Interior and exterior painting, texture finishes and waterproofing in Hyderabad. Fixed quotes, 2-year warranty.</p>
-        <p style="opacity:1;margin-top:12px"><a href="tel:+918888970214">8888970214</a><br><a href="mailto:ik7758885028@gmail.com">ik7758885028@gmail.com</a><br>Hyderabad, Telangana</p>
+<!-- ============ goal dialog ============ -->
+<dialog id="goal-dialog" class="modal" aria-labelledby="goal-dialog-title">
+  <form class="sheet" id="goal-form" autocomplete="off">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div class="sheet-heading">
+        <h2 id="goal-dialog-title">New goal</h2>
+        <p id="goal-dialog-sub">Give it a deadline — we’ll handle the countdown.</p>
       </div>
-      <ul>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#process">How it works</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#quote">Get quote</a></li>
-        <li><a href="#terms">Terms & Conditions</a></li>
-      </ul>
-      <div class="themes" role="group" aria-label="Colour theme">Colours
-        <button style="background:#3b6df0" data-t="" aria-label="Navy"></button>
-        <button style="background:#5a6f9c" data-t="slate" aria-label="Slate"></button>
-        <button style="background:#17788f" data-t="ocean" aria-label="Ocean"></button>
-        <button style="background:#6a5cf0" data-t="indigo" aria-label="Indigo"></button>
+      <button type="button" class="icon-btn" data-close aria-label="Close dialog">
+        <svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <label class="field">
+        <span class="label">Title</span>
+        <input class="input" name="title" type="text" required maxlength="120" placeholder="e.g. Build a 3-month emergency fund" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="label">Description <em>optional</em></span>
+        <textarea class="input" name="description" rows="3" maxlength="1000" placeholder="Why does this matter to you?"></textarea>
+      </label>
+      <label class="field">
+        <span class="label">Deadline</span>
+        <input class="input" name="deadline" type="date" required>
+      </label>
+      <label class="switch">
+        <input type="checkbox" name="isMoney">
+        <span>This is a money goal</span>
+      </label>
+      <div class="reveal" id="goal-money" hidden>
+        <label class="field">
+          <span class="label">Target amount (₹)</span>
+          <input class="input" name="amount" type="number" min="1" step="any" inputmode="decimal" placeholder="50000">
+        </label>
+        <label class="field">
+          <span class="label">Add money every</span>
+          <span class="select">
+            <select class="input" name="every">
+              <option value="day">Day</option>
+              <option value="month" selected>Month</option>
+              <option value="year">Year</option>
+            </select>
+            <svg class="ic" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </span>
+        </label>
+        <p class="preview" id="goal-preview"></p>
       </div>
     </div>
-    <div class="copy"><span>© 2026 PaintByIK, Hyderabad. All rights reserved. Photos from <a href="https://www.pexels.com" target="_blank" rel="noopener" style="text-decoration:underline">Pexels</a> and <a href="https://unsplash.com" target="_blank" rel="noopener" style="text-decoration:underline">Unsplash</a>.</span><a href="#terms">Terms & Conditions</a></div>
-  </div>
-</footer>
+    <div class="sheet-foot">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="submit" class="btn primary"><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>Save goal</button>
+    </div>
+  </form>
+</dialog>
 
-<div class="mbar"><a href="tel:+918888970214">Call now</a><a href="#quote">Get free quote</a></div>
+<!-- ============ mission dialog ============ -->
+<dialog id="mission-dialog" class="modal" aria-labelledby="mission-dialog-title">
+  <form class="sheet" id="mission-form" autocomplete="off">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div class="sheet-heading">
+        <h2 id="mission-dialog-title">New mission</h2>
+        <p id="mission-dialog-sub">Plan a block of work, then start it and track your focus.</p>
+      </div>
+      <button type="button" class="icon-btn" data-close aria-label="Close dialog">
+        <svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <label class="field">
+        <span class="label">Title</span>
+        <input class="input" name="title" type="text" required maxlength="120" placeholder="e.g. Deep work: client proposal" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="label">Description <em>optional</em></span>
+        <textarea class="input" name="description" rows="3" maxlength="1000" placeholder="What does done look like?"></textarea>
+      </label>
+      <div class="field">
+        <span class="label" id="mission-mode-label">Schedule</span>
+        <div class="seg-field" role="radiogroup" aria-labelledby="mission-mode-label">
+          <label class="seg-opt"><input type="radio" name="mode" value="daily" checked><span>Every day</span></label>
+          <label class="seg-opt"><input type="radio" name="mode" value="date"><span>Selected date</span></label>
+        </div>
+      </div>
+      <label class="field" id="mission-date-field" hidden>
+        <span class="label">Date</span>
+        <input class="input" name="date" type="date" required>
+      </label>
+      <div class="form-row">
+        <label class="field"><span class="label">Start time</span><input class="input" name="start" type="time"></label>
+        <label class="field"><span class="label">End time</span><input class="input" name="end" type="time"></label>
+      </div>
+      <div class="form-row">
+        <label class="field"><span class="label">Estimate <em>minutes</em></span><input class="input" name="estimate" type="number" min="0" max="1440" step="1" inputmode="numeric" placeholder="Auto from times"></label>
+        <label class="field"><span class="label">Due time</span><input class="input" name="due" type="time"></label>
+      </div>
+      <label class="field">
+        <span class="label">Status</span>
+        <span class="select">
+          <select class="input" name="status">
+            <option value="pending">Pending</option>
+            <option value="started">Started</option>
+            <option value="paused">Paused</option>
+            <option value="completed">Completed</option>
+          </select>
+          <svg class="ic" aria-hidden="true"><use href="#i-chevron"></use></svg>
+        </span>
+      </label>
+    </div>
+    <div class="sheet-foot">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="submit" class="btn primary"><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>Save mission</button>
+    </div>
+  </form>
+</dialog>
 
-<div class="toast" id="toast" role="status" aria-live="polite">✓ Your request is received. We'll call you soon.</div>
+<!-- ============ log-a-saving dialog ============ -->
+<dialog id="saving-dialog" class="modal" aria-labelledby="saving-title">
+  <form class="sheet" id="saving-form" autocomplete="off">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div class="sheet-heading">
+        <h2 id="saving-title">Log a saving</h2>
+        <p id="saving-sub"></p>
+      </div>
+      <button type="button" class="icon-btn" data-close aria-label="Close dialog">
+        <svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <p class="note" id="saving-info"></p>
+      <label class="field">
+        <span class="label">Amount you saved (₹)</span>
+        <input class="input" name="amount" type="number" min="0.01" step="any" inputmode="decimal" placeholder="5000" required>
+      </label>
+      <p class="view-desc" style="font-size:.84rem;color:var(--mut)">Only the total is stored for this goal — no bank details, nothing leaves your browser.</p>
+    </div>
+    <div class="sheet-foot">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="submit" class="btn primary"><svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg>Add saving</button>
+    </div>
+  </form>
+</dialog>
 
-<div class="modal" id="terms" role="dialog" aria-labelledby="tt">
+<!-- ============ details dialog ============ -->
+<dialog id="view-dialog" class="modal" aria-labelledby="view-title">
   <div class="sheet">
-    <a href="#quote" class="x" aria-label="Close">×</a>
-    <h2 id="tt">Terms & Conditions</h2>
-    <p>Last updated December 2026. By sending an enquiry or booking a service you agree to these terms.</p>
-    <h3>1. Quotes</h3>
-    <p>PaintByIK serves homes in Hyderabad within about 15 km of Charminar. Quotes are free and based on a site visit. A written quote is fixed for 15 days and covers the work, paint and labour listed in it. Changes to the scope are agreed in writing before any extra cost applies.</p>
-    <h3>2. Booking and payment</h3>
-    <ul><li>An advance may be requested to confirm your booking and buy materials.</li><li>The balance is due when the work is completed and you are satisfied.</li><li>Payment terms are stated in your quote.</li></ul>
-    <h3>3. Access and preparation</h3>
-    <p>You will give our team safe access to the property during agreed hours. We move and cover furniture; please remove valuables and fragile items beforehand.</p>
-    <h3>4. Schedule</h3>
-    <p>Timelines are estimates. Rain, damp walls or hidden defects can delay work, and we will tell you as soon as we know.</p>
-    <h3>5. Warranty</h3>
-    <p>We give a 2-year warranty from the completion date against peeling, flaking and blistering caused by our workmanship. It does not cover damage from leaks, seepage not treated by us, structural movement, physical damage, or work altered by others.</p>
-    <h3>6. Cancellation</h3>
-    <p>Please give at least 48 hours' notice to reschedule or cancel. Materials already bought for your job may be charged.</p>
-    <h3>7. Liability</h3>
-    <p>We take care to protect your property. Any damage caused by our team must be reported before we leave the site so we can put it right.</p>
-    <h3>8. Your information</h3>
-    <p>The name, phone, email and message you submit are used only to respond to your enquiry and are not sold or shared for marketing. Entries are stored in our Google Form responses.</p>
-    <h3>9. Changes</h3>
-    <p>We may update these terms. The version on this page applies at the time of your booking.</p>
-    <p style="margin-top:20px"><a href="#quote" class="btn btn-primary">Close and continue</a></p>
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div class="sheet-heading">
+        <p class="eyebrow" id="view-kind">Goal</p>
+        <h2 id="view-title"></h2>
+      </div>
+      <button type="button" class="icon-btn" data-close aria-label="Close dialog">
+        <svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="view-body"></div>
+    <div class="sheet-foot">
+      <button type="button" class="btn" data-close>Close</button>
+    </div>
   </div>
-</div>
+</dialog>
+
+<!-- ============ confirm dialog ============ -->
+<dialog id="confirm-dialog" class="modal" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+  <div class="sheet">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div class="sheet-heading"><h2 id="confirm-title">Are you sure?</h2></div>
+    </div>
+    <div class="sheet-body"><p class="confirm-text" id="confirm-message"></p></div>
+    <div class="sheet-foot">
+      <button type="button" class="btn" id="confirm-cancel">Cancel</button>
+      <button type="button" class="btn danger-solid" id="confirm-ok">Confirm</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
 <script>
-(function(){
-  var f=document.getElementById('quoteForm'),box=document.getElementById('formbox'),
-      btn=document.getElementById('send'),ifr=document.getElementById('hidden_iframe'),
-      toast=document.getElementById('toast'),pending=false,timer;
+(function () {
+  'use strict';
 
-  function done(){
-    if(!pending)return;
-    pending=false;clearTimeout(timer);
-    box.classList.add('sent');
-    f.reset();btn.disabled=false;btn.textContent='Send my request';
-    toast.classList.add('show');
-    setTimeout(function(){toast.classList.remove('show')},5000);
-    box.scrollIntoView({behavior:'smooth',block:'center'});
+  /* ============================================================
+     Constants & tiny helpers
+     ============================================================ */
+  const KEY = 'mission:data';          // { goals: [...] }   (same key as v1, so old data loads)
+  const MKEY = 'mission:tasks';        // [ ...missions ]    (same key as v1)
+  const TKEY = 'mission:theme';
+  const DAYS = { day: 1, month: 30.44, year: 365.25 };
+  const STATES = ['pending', 'started', 'paused', 'completed'];
+  const STATUS_LABEL = { pending: 'Pending', started: 'Started', paused: 'Paused', completed: 'Completed' };
+  const DAY_MS = 86400000;
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const icon = (name, cls = '') => `<svg class="ic${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+  const plural = (n, word) => `${n} ${word}${Number(n) === 1 ? '' : 's'}`;
+  const pad2 = n => String(n).padStart(2, '0');
+  const uid = () => {
+    try { if (window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID().replace(/-/g, '').slice(0, 16); } catch (e) {}
+    return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  };
+
+  /* ---------- dates (always date-only strings, local time) ---------- */
+  const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+  const validDate = v => {
+    if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+    const t = Date.parse(v + 'T00:00:00Z');
+    return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === v;
+  };
+  const dayOf = iso => new Date(iso + 'T00:00');
+  const daysLeft = date => Math.round((Date.parse(date + 'T00:00') - Date.parse(today() + 'T00:00')) / DAY_MS);
+  const span = (a, b) => Math.round((Date.parse(b + 'T00:00') - Date.parse(a + 'T00:00')) / DAY_MS);
+  const fmtDate = iso => dayOf(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  const fmtLong = iso => dayOf(iso).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  /* ---------- money & duration ---------- */
+  const inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
+  const rupees = n => '₹' + inr.format(Math.max(0, Number(n) || 0));
+  function fmtDuration(ms, withSeconds) {
+    const total = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    if (withSeconds) return h ? `${h}h ${pad2(m)}m` : `${m}m ${pad2(s)}s`;
+    return h ? `${h}h ${pad2(m)}m` : `${m}m`;
   }
 
-  f.addEventListener('submit',function(){
-    pending=true;btn.disabled=true;btn.textContent='Sending...';
-    /* Fallback: show confirmation even if the browser doesn't fire the iframe load event */
-    timer=setTimeout(done,2500);
-  });
-  ifr.addEventListener('load',done);
-  document.getElementById('again').addEventListener('click',function(){box.classList.remove('sent')});
+  /* ============================================================
+     State & storage
+     ============================================================ */
+  const state = { goals: [], missions: [], goalDamaged: false, missionDamaged: false, storageOk: true };
+  const ui = { tab: 'goals', gq: '', gsort: 'deadline-asc', mq: '', mfilter: '' };
+  let goalId = null, missionId = null, savingGoalId = null, lastDay = today();
 
-  document.querySelectorAll('nav a').forEach(function(a){
-    a.addEventListener('click',function(){document.getElementById('menu').checked=false});
-  });
-  document.querySelectorAll('[data-service]').forEach(function(a){
-    a.addEventListener('click',function(){
-      var s=document.getElementById('service');
-      for(var i=0;i<s.options.length;i++){if(s.options[i].text===a.dataset.service){s.selectedIndex=i}}
-    });
-  });
+  function readLS(key) {
+    try { const v = localStorage.getItem(key); state.storageOk = true; return v; }
+    catch (e) { state.storageOk = false; return null; }
+  }
+  function writeLS(key, value) {
+    try { localStorage.setItem(key, value); state.storageOk = true; return true; }
+    catch (e) { state.storageOk = false; return false; }
+  }
+  function loadGoals() {
+    const raw = readLS(KEY);
+    if (!raw) { state.goals = []; state.goalDamaged = false; return; }
+    try {
+      const data = JSON.parse(raw);
+      state.goals = cleanGoals(data && data.goals);
+      state.goalDamaged = false;
+    } catch (e) { state.goals = []; state.goalDamaged = true; }
+  }
+  function loadMissions() {
+    const raw = readLS(MKEY);
+    if (!raw) { state.missions = []; state.missionDamaged = false; return; }
+    try { state.missions = cleanMissions(JSON.parse(raw)); state.missionDamaged = false; }
+    catch (e) { state.missions = []; state.missionDamaged = true; }
+  }
+  /* Writes keep the change in memory even if storage refuses it, so nothing typed is lost. */
+  function writeGoals(next) {
+    const ok = writeLS(KEY, JSON.stringify({ goals: next }));
+    state.goals = next; state.goalDamaged = false;
+    return ok;
+  }
+  function writeMissions(next) {
+    const ok = writeLS(MKEY, JSON.stringify(next));
+    state.missions = next; state.missionDamaged = false;
+    return ok;
+  }
+  function commitGoals(next, message) {
+    const ok = writeGoals(next);
+    if (ok) toast(message); else toast('Kept in this tab only — browser storage is full or blocked.', 'warn');
+    renderAll();
+  }
+  function commitMissions(next, message) {
+    const ok = writeMissions(next);
+    if (ok) toast(message); else toast('Kept in this tab only — browser storage is full or blocked.', 'warn');
+    renderAll();
+  }
 
-  var saved='';try{saved=localStorage.getItem('bw-theme')||''}catch(e){}
-  if(saved)document.documentElement.setAttribute('data-theme',saved);
-  document.querySelectorAll('[data-t]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var t=b.dataset.t;
-      if(t)document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme');
-      try{localStorage.setItem('bw-theme',t)}catch(e){}
+  /* ============================================================
+     Validation / cleaning (backup + stored data)
+     ============================================================ */
+  function cleanGoals(list) {
+    if (!Array.isArray(list)) throw new Error('Invalid backup');
+    const text = (v, n) => String(v ?? '').slice(0, n);
+    const out = list.map(g => {
+      if (!g || typeof g !== 'object') throw new Error('Invalid backup');
+      const title = text(g.title, 120).trim();
+      if (!title || !validDate(g.deadline)) throw new Error('Invalid backup');
+      return {
+        id: text(g.id, 40) || uid(),
+        title,
+        description: text(g.description, 1000),
+        added: validDate(g.added) ? g.added : today(),
+        deadline: g.deadline,
+        isMoney: !!g.isMoney,
+        amount: Math.max(0, Number(g.amount) || 0),
+        every: Object.prototype.hasOwnProperty.call(DAYS, g.every) ? g.every : 'month',
+        saved: Math.max(0, Number(g.saved) || 0)
+      };
     });
-  });
+    return uniqueIds(out);
+  }
+  function cleanMissions(list) {
+    if (!Array.isArray(list)) throw new Error('Invalid backup');
+    const text = (v, n) => String(v ?? '').slice(0, n);
+    const time = v => (/^\d{2}:\d{2}$/.test(v || '') ? v : '');
+    const out = list.map(m => {
+      if (!m || typeof m !== 'object') throw new Error('Invalid backup');
+      const title = text(m.title, 120).trim();
+      if (!title) throw new Error('Invalid backup');
+      return {
+        id: text(m.id, 40) || uid(),
+        title,
+        description: text(m.description, 1000),
+        mode: m.mode === 'daily' ? 'daily' : 'date',
+        date: validDate(m.date) ? m.date : today(),
+        start: time(m.start), end: time(m.end), due: time(m.due),
+        estimate: Math.min(1440, Math.max(0, Number(m.estimate) || 0)),
+        status: STATES.includes(m.status) ? m.status : 'pending',
+        spent: Math.max(0, Number(m.spent) || 0),
+        since: Number(m.since) || 0,
+        day: validDate(m.day) ? m.day : today()
+      };
+    });
+    return uniqueIds(out);
+  }
+  function uniqueIds(list) {
+    const seen = new Set();
+    list.forEach(item => {
+      if (seen.has(item.id)) { let id = uid(); while (seen.has(id)) id = uid(); item.id = id; }
+      seen.add(item.id);
+    });
+    return list;
+  }
+
+  /* ============================================================
+     Goal logic
+     ============================================================ */
+  function nextDue(g) {
+    const [y, m, d] = g.added.split('-').map(Number);
+    const now = today();
+    for (let n = 1; n <= 200000; n++) {
+      let date;
+      if (g.every === 'day') date = new Date(Date.UTC(y, m - 1, d + n));
+      else {
+        const months = (m - 1) + n * (g.every === 'year' ? 12 : 1);
+        const last = new Date(Date.UTC(y, months + 1, 0)).getUTCDate();
+        date = new Date(Date.UTC(y, months, Math.min(d, last)));
+      }
+      const iso = date.toISOString().slice(0, 10);
+      if (iso >= now || iso >= g.deadline) return iso < g.deadline ? iso : g.deadline;
+    }
+    return g.deadline;
+  }
+  function plan(amount, deadline, every, from) {
+    const days = span(from || today(), deadline);
+    const unit = DAYS[every] || DAYS.month;
+    if (!(amount > 0) || Number.isNaN(days)) return '';
+    if (days <= 0) return 'Deadline reached. Target: ' + rupees(amount) + '.';
+    const times = Math.max(1, days / unit);
+    return 'Add ' + rupees(Math.ceil(amount / times)) + (days < unit ? ' before the deadline' : ' every ' + every) + ' to reach ' + rupees(amount) + '.';
+  }
+  function reminder(g) {
+    const left = daysLeft(g.deadline);
+    if (left < 0) return 'Overdue by ' + plural(-left, 'day') + '. Finish it or set a new deadline.';
+    if (left === 0) return 'Due today.';
+    if (g.isMoney) return 'Reminder: next saving date is ' + fmtDate(nextDue(g)) + '.';
+    return left <= 7 ? 'Reminder: only ' + plural(left, 'day') + ' left.' : 'Reminder: ' + plural(left, 'day') + ' left, due ' + fmtDate(g.deadline) + '.';
+  }
+  function goalMetrics(g) {
+    const total = Math.max(0, span(g.added, g.deadline));
+    const passed = Math.min(total, Math.max(0, span(g.added, today())));
+    const left = daysLeft(g.deadline);
+    return {
+      left, total, passed,
+      pct: total > 0 ? Math.min(100, Math.round((passed / total) * 100)) : 100,
+      overdue: left < 0,
+      soon: left >= 0 && left <= 7
+    };
+  }
+  function goalPill(m) {
+    return m.overdue ? 'Overdue' : m.left === 0 ? 'Due today' : plural(m.left, 'day') + ' left';
+  }
+
+  /* ============================================================
+     Mission logic
+     ============================================================ */
+  /* A daily mission starts fresh each new day. */
+  const current = m => (m.mode === 'daily' && m.day !== today() ? { ...m, status: 'pending', spent: 0, since: 0, day: today() } : m);
+  const spentMs = m => (Number(m.spent) || 0) + (m.status === 'started' && m.since ? Math.max(0, Date.now() - m.since) : 0);
+  function setStatus(m, status) {
+    return { ...m, status, spent: spentMs(m), since: status === 'started' ? Date.now() : 0, day: today() };
+  }
+  function isOverdue(m) {
+    if (m.status === 'completed' || !m.due) return false;
+    return new Date((m.mode === 'daily' ? today() : m.date) + 'T' + m.due) < new Date();
+  }
+  function timeRange(m) {
+    if (m.start && m.end) return m.start + ' – ' + m.end;
+    if (m.start) return 'From ' + m.start;
+    if (m.end) return 'Until ' + m.end;
+    return '';
+  }
+  function focusMs() {
+    const t = today();
+    return state.missions.reduce((sum, m) => sum + (m.day === t ? spentMs(m) : 0), 0);
+  }
+
+  /* ============================================================
+     Templates
+     ============================================================ */
+  const kv = (label, value) => `<div class="kv"><span>${esc(label)}</span><strong>${esc(value)}</strong></div>`;
+
+  function emptyState(iconName, title, text, actions) {
+    return `<div class="empty">
+      <div class="empty-icon">${icon(iconName)}</div>
+      <h3>${esc(title)}</h3>
+      <p>${esc(text)}</p>
+      ${actions ? `<div class="empty-actions">${actions}</div>` : ''}
+    </div>`;
+  }
+
+  function cardMenu(kind, item) {
+    const rows = kind === 'goal'
+      ? [['view-goal', 'eye', 'View details'], ['edit-goal', 'edit', 'Edit goal'], ['delete-goal', 'trash', 'Delete', 'danger']]
+      : [['view-mission', 'eye', 'View details'], ['edit-mission', 'edit', 'Edit mission'], ['delete-mission', 'trash', 'Delete', 'danger']];
+    return `<details class="menu">
+      <summary aria-label="Options for ${esc(item.title)}">${icon('dots')}</summary>
+      <div class="menu-pop">
+        ${rows.map(r => `<button type="button"${r[3] ? ` class="${r[3]}"` : ''} data-action="${r[0]}" data-id="${esc(item.id)}">${icon(r[1])}${r[2]}</button>`).join('')}
+      </div>
+    </details>`;
+  }
+
+  function goalMoneyBlock(g) {
+    const pct = g.amount > 0 ? Math.min(100, Math.round((g.saved / g.amount) * 100)) : 0;
+    const reached = g.amount > 0 && g.saved >= g.amount;
+    const planTxt = plan(g.amount, g.deadline, g.every, g.added);
+    return `<div class="money">
+      <div class="money-top">
+        <span class="money-label">${icon('rupee')}Saved <strong>${esc(rupees(g.saved))}</strong> of <strong>${esc(rupees(g.amount))}</strong></span>
+        <span class="money-pct">${pct}%</span>
+      </div>
+      <div class="bar gold" role="progressbar" aria-label="Amount saved towards the target" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
+      <p class="plan">${reached ? 'Target reached. ' : ''}${esc(planTxt)}</p>
+    </div>`;
+  }
+
+  function goalCard(g) {
+    const m = goalMetrics(g);
+    const tone = m.overdue ? 'danger' : m.soon ? 'warn' : '';
+    const pillTone = m.overdue ? 'danger' : m.soon ? 'warn' : 'ok';
+    return `<article class="card goal${m.overdue ? ' overdue' : m.soon ? ' urgent' : ''}" data-id="${esc(g.id)}">
+      <div class="card-head">
+        <span class="pill ${pillTone}">${icon(m.overdue ? 'alert' : 'calendar')}${esc(goalPill(m))}</span>
+        ${cardMenu('goal', g)}
+      </div>
+      <h3 class="card-title">${esc(g.title)}</h3>
+      ${g.description ? `<p class="card-desc">${esc(g.description)}</p>` : ''}
+      <p class="note ${tone}">${icon(m.overdue ? 'alert' : 'bell')}<span>${esc(reminder(g))}</span></p>
+      <div class="meter">
+        <div class="bar ${tone}" role="progressbar" aria-label="Time elapsed towards the deadline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${m.pct}"><span style="width:${m.pct}%"></span></div>
+        <div class="meter-meta"><span>Added ${esc(fmtDate(g.added))}</span><span>${m.pct}% elapsed</span><span>Due ${esc(fmtDate(g.deadline))}</span></div>
+      </div>
+      ${g.isMoney ? goalMoneyBlock(g) : ''}
+      ${g.isMoney ? `<div class="card-actions"><button type="button" class="btn sm" data-action="log-saving" data-id="${esc(g.id)}">${icon('plus')}Log saving</button></div>` : ''}
+    </article>`;
+  }
+
+  function missionCard(m0) {
+    const m = current(m0);
+    const spent = spentMs(m);
+    const live = m.status === 'started';
+    const overdue = isOverdue(m);
+    const liveSpan = `<strong${live ? ` data-live="${esc(m.id)}"` : ''}>${esc(fmtDuration(spent, live))}</strong>`;
+    const schedule = m.mode === 'daily' ? 'Every day' : fmtDate(m.date);
+    const range = timeRange(m);
+    const estMs = m.estimate * 60000;
+    const estPct = m.estimate > 0 ? Math.min(100, Math.round((spent / estMs) * 100)) : 0;
+    const estOver = m.estimate > 0 && spent > estMs;
+
+    const tone = m.status === 'started' ? 'ok' : m.status === 'paused' ? 'warn' : m.status === 'completed' ? 'mut' : 'info';
+    const pill = `<span class="pill ${tone}"><i class="dot" aria-hidden="true"></i>${esc(STATUS_LABEL[m.status] || m.status)}</span>`;
+
+    const facts = [];
+    facts.push(`<span class="fact">${icon('calendar')}${esc(schedule)}</span>`);
+    if (range) facts.push(`<span class="fact">${icon('clock')}${esc(range)}</span>`);
+    if (m.due) facts.push(`<span class="fact${overdue ? ' danger' : ''}">${icon('flag')}${overdue ? 'Was due' : 'Due'} ${esc(m.due)}</span>`);
+    if (m.estimate > 0) facts.push(`<span class="fact">${icon('target')}Est. ${m.estimate} min</span>`);
+    else facts.push(`<span class="fact${live ? ' accent' : ''}">${icon('clock')}Tracked ${liveSpan}</span>`);
+
+    const meter = m.estimate > 0
+      ? `<div class="meter">
+          <div class="bar${estOver ? ' warn' : ''}" role="progressbar" aria-label="Time tracked against the estimate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${estPct}"><span style="width:${estPct}%"></span></div>
+          <div class="meter-meta"><span>Tracked ${liveSpan}</span><span>${estOver ? 'over the estimate' : 'of ' + m.estimate + ' min estimated'}</span></div>
+        </div>`
+      : '';
+
+    const btn = (label, ic, status, cls) =>
+      `<button type="button" class="btn sm ${cls}" data-action="mission-status" data-status="${status}" data-id="${esc(m.id)}">${icon(ic)}${label}</button>`;
+    let buttons = '';
+    if (m.status === 'pending') buttons += btn('Start', 'play', 'started', 'primary');
+    if (m.status === 'paused') buttons += btn('Resume', 'play', 'started', 'primary');
+    if (m.status === 'started') buttons += btn('Pause', 'pause', 'paused', '');
+    if (m.status !== 'completed') buttons += btn('Complete', 'check', 'completed', 'success');
+    if (m.status === 'completed') buttons += btn('Reopen', 'rotate', 'pending', 'ghost');
+
+    return `<article class="card mission st-${m.status}${overdue ? ' overdue' : ''}" data-id="${esc(m.id)}">
+      <div class="card-head">
+        ${pill}
+        ${cardMenu('mission', m)}
+      </div>
+      <h3 class="card-title">${esc(m.title)}</h3>
+      ${m.description ? `<p class="card-desc">${esc(m.description)}</p>` : ''}
+      <div class="facts">${facts.join('')}</div>
+      ${meter}
+      <div class="card-actions">${buttons}</div>
+    </article>`;
+  }
+
+  /* ============================================================
+     Rendering
+     ============================================================ */
+  function visibleGoals() {
+    const q = ui.gq.trim().toLowerCase();
+    const list = state.goals.filter(g => !q || g.title.toLowerCase().includes(q) || g.description.toLowerCase().includes(q));
+    const sorters = {
+      'deadline-asc': (a, b) => a.deadline.localeCompare(b.deadline),
+      'deadline-desc': (a, b) => b.deadline.localeCompare(a.deadline),
+      'title': (a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' })
+    };
+    return list.sort(sorters[ui.gsort] || sorters['deadline-asc']);
+  }
+
+  function renderAlerts() {
+    const storage = $('#storage-alert');
+    if (state.storageOk) { storage.hidden = true; storage.innerHTML = ''; }
+    else {
+      storage.hidden = false;
+      storage.innerHTML = `${icon('alert')}<div><strong>Changes aren’t being saved.</strong> This browser is blocking local storage or it is full. You can keep working — download a backup before closing this tab.</div>`;
+    }
+
+    const ga = $('#goal-alert');
+    ga.hidden = !state.goalDamaged;
+    ga.innerHTML = state.goalDamaged
+      ? `${icon('alert')}<div><strong>Saved goals couldn’t be read.</strong> Something in this browser’s saved data is damaged. Restore a backup, or reset goals to start fresh.
+          <div class="alert-actions">
+            <button type="button" class="btn sm" data-action="restore">${icon('upload')}Restore backup</button>
+            <button type="button" class="btn sm danger" data-action="reset-goals">${icon('trash')}Reset goals</button>
+          </div></div>`
+      : '';
+
+    const ma = $('#mission-alert');
+    ma.hidden = !state.missionDamaged;
+    ma.innerHTML = state.missionDamaged
+      ? `${icon('alert')}<div><strong>Saved missions couldn’t be read.</strong> Something in this browser’s saved data is damaged. Restore a backup, or reset missions to start fresh.
+          <div class="alert-actions">
+            <button type="button" class="btn sm" data-action="restore">${icon('upload')}Restore backup</button>
+            <button type="button" class="btn sm danger" data-action="reset-missions">${icon('trash')}Reset missions</button>
+          </div></div>`
+      : '';
+
+    $('#add-goal').disabled = state.goalDamaged;
+    $('#add-mission').disabled = state.missionDamaged;
+  }
+
+  function renderHeader() {
+    const h = new Date().getHours();
+    const greeting = h < 5 ? 'Still up?' : h < 12 ? 'Good morning.' : h < 17 ? 'Good afternoon.' : h < 21 ? 'Good evening.' : 'Good night.';
+    $('#greeting').textContent = greeting;
+    $('#today-label').textContent = fmtLong(today());
+
+    const cur = state.missions.map(current);
+    const open = cur.filter(m => m.status !== 'completed').length;
+    const running = cur.filter(m => m.status === 'started').length;
+    const overdue = state.goals.filter(g => daysLeft(g.deadline) < 0).length;
+    const soon = state.goals.filter(g => { const l = daysLeft(g.deadline); return l >= 0 && l <= 7; }).length;
+
+    const bits = [];
+    if (overdue) bits.push(plural(overdue, 'goal') + ' overdue');
+    if (soon) bits.push(plural(soon, 'goal') + ' due this week');
+    if (running) bits.push(plural(running, 'mission') + ' in progress');
+    if (!bits.length && open) bits.push(plural(open, 'mission') + ' on your list');
+
+    const hasAny = state.goals.length || state.missions.length;
+    let sub;
+    if (state.goalDamaged || state.missionDamaged) sub = 'Some saved data could not be read. Restore a backup to get it back.';
+    else if (!hasAny) sub = 'Start with one goal or one mission. Everything stays private in this browser.';
+    else sub = bits.length ? bits.join(' · ') + '.' : 'All clear — nothing due this week.';
+    $('#overview-sub').textContent = sub;
+  }
+
+  function renderStats() {
+    const cur = state.missions.map(current);
+    const overdue = state.goals.filter(g => daysLeft(g.deadline) < 0).length;
+    const soon = state.goals.filter(g => { const l = daysLeft(g.deadline); return l >= 0 && l <= 7; }).length;
+    const dueToday = state.goals.filter(g => daysLeft(g.deadline) === 0).length;
+    const started = cur.filter(m => m.status === 'started').length;
+    const open = cur.filter(m => m.status !== 'completed').length;
+    const busy = cur.filter(m => spentMs(m) > 0 && (m.status === 'started' || m.day === today())).length;
+
+    const tiles = [
+      { label: 'Goals', value: String(state.goals.length), hint: state.goals.length ? (overdue ? plural(overdue, 'goal') + ' overdue' : 'all within deadline') : 'none yet', ic: 'target', tone: '' },
+      { label: 'Due this week', value: String(soon), hint: soon ? (dueToday ? plural(dueToday, 'goal') + ' due today' : 'within 7 days') : 'nothing due soon', ic: 'calendar', tone: 'warn' },
+      { label: 'Open missions', value: String(open), hint: started ? plural(started, 'mission') + ' running' : (state.missions.length ? 'nothing running' : 'none yet'), ic: 'flag', tone: 'info' },
+      { label: 'Tracked today', value: `<span id="focus-stat">${esc(fmtDuration(focusMs()))}</span>`, hint: busy ? plural(busy, 'mission') + ' with time logged' : 'start a mission to track focus', ic: 'clock', tone: '' }
+    ];
+    $('#stats').innerHTML = tiles.map(t =>
+      `<div class="stat ${t.tone}"><span class="label">${esc(t.label)}</span><span class="value">${t.value}</span><span class="hint">${esc(t.hint)}</span><span class="stat-icon">${icon(t.ic)}</span></div>`
+    ).join('');
+  }
+
+  function updateTabs() {
+    $$('.tab').forEach(b => {
+      const on = b.dataset.tab === ui.tab;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    $('#panel-goals').hidden = ui.tab !== 'goals';
+    $('#panel-missions').hidden = ui.tab !== 'missions';
+    $('#count-goals').textContent = state.goals.length;
+    $('#count-missions').textContent = state.missions.length;
+  }
+  function setTab(tab) { ui.tab = tab === 'missions' ? 'missions' : 'goals'; updateTabs(); }
+
+  function renderGoals() {
+    const box = $('#goal-list');
+    if (state.goalDamaged) { box.innerHTML = ''; return; }
+    if (!state.goals.length) {
+      box.innerHTML = emptyState('target', 'No goals yet', 'Give something a deadline and we’ll keep count of the days. Small, specific goals work best.',
+        `<button type="button" class="btn primary" data-action="new-goal">${icon('plus')}Add your first goal</button>`);
+      return;
+    }
+    const list = visibleGoals();
+    if (!list.length) {
+      box.innerHTML = emptyState('search', 'No goals match', 'Try a different word, or clear the search to see all your goals.',
+        `<button type="button" class="btn ghost" data-action="clear-goal-search">${icon('x')}Clear search</button>`);
+      return;
+    }
+    box.innerHTML = list.map(goalCard).join('');
+  }
+
+  function renderMissionFilters() {
+    const cur = state.missions.map(current);
+    const counts = { all: cur.length };
+    STATES.forEach(s => { counts[s] = cur.filter(m => m.status === s).length; });
+    const filters = [['', 'All'], ['pending', 'Pending'], ['started', 'Started'], ['paused', 'Paused'], ['completed', 'Completed']];
+    $('#mission-filters').innerHTML = filters.map(([val, label]) =>
+      `<button type="button" class="chip" data-filter="${val}" aria-pressed="${ui.mfilter === val}">${STATUS_LABEL[val] || label}<span class="n">${counts[val || 'all']}</span></button>`
+    ).join('');
+  }
+  function syncMissionFilterChips() {
+    $$('#mission-filters [data-filter]').forEach(chip => {
+      chip.setAttribute('aria-pressed', String((chip.dataset.filter || '') === ui.mfilter));
+    });
+  }
+  function renderMissionList() {
+    const box = $('#mission-list');
+    if (state.missionDamaged) { box.innerHTML = ''; return; }
+    if (!state.missions.length) {
+      box.innerHTML = emptyState('flag', 'No missions yet', 'Plan a mission with a start, a due time and an estimate — then start it and watch your focus add up.',
+        `<button type="button" class="btn primary" data-action="new-mission">${icon('plus')}Create your first mission</button>`);
+      return;
+    }
+    const q = ui.mq.trim().toLowerCase();
+    const list = state.missions.map(current)
+      .filter(m => (!ui.mfilter || m.status === ui.mfilter) && (!q || m.title.toLowerCase().includes(q) || m.description.toLowerCase().includes(q)))
+      .sort((a, b) => (a.start || '99').localeCompare(b.start || '99'));
+    if (!list.length) {
+      box.innerHTML = emptyState('search', 'No missions match', 'Nothing fits these filters. Try another status or clear the search.',
+        `<button type="button" class="btn ghost" data-action="clear-mission-filters">${icon('x')}Clear filters</button>`);
+      return;
+    }
+    box.innerHTML = list.map(missionCard).join('');
+  }
+  function renderMissions() { renderMissionFilters(); renderMissionList(); }
+
+  function renderAll() {
+    renderAlerts();
+    renderHeader();
+    renderStats();
+    renderGoals();
+    renderMissions();
+    updateTabs();
+  }
+
+  /* ============================================================
+     Toasts, dialogs, confirm
+     ============================================================ */
+  function toast(message, kind) {
+    const box = $('#toasts');
+    const el = document.createElement('div');
+    el.className = 'toast' + (kind === 'error' ? ' error' : kind === 'warn' ? ' warn' : '');
+    el.innerHTML = icon(kind === 'error' || kind === 'warn' ? 'alert' : 'check') + '<span>' + esc(message) + '</span>';
+    box.appendChild(el);
+    while (box.children.length > 3) box.firstElementChild.remove();
+    const life = kind === 'error' ? 4200 : 2600;
+    window.setTimeout(() => {
+      el.classList.add('out');
+      window.setTimeout(() => el.remove(), 260);
+    }, life);
+  }
+
+  function openDialog(dlg) { if (dlg && !dlg.open) dlg.showModal(); }
+  function closeDialog(dlg) { if (dlg && dlg.open) dlg.close(); }
+
+  let confirmResolve = null;
+  function askConfirm(opts) {
+    const dlg = $('#confirm-dialog');
+    if (dlg.open) dlg.close();
+    $('#confirm-title').textContent = opts.title || 'Are you sure?';
+    $('#confirm-message').textContent = opts.message || '';
+    const ok = $('#confirm-ok');
+    ok.textContent = opts.confirmLabel || 'Confirm';
+    ok.className = 'btn ' + (opts.tone === 'safe' ? 'primary' : 'danger-solid');
+    $('#confirm-cancel').textContent = opts.cancelLabel || 'Cancel';
+    return new Promise(resolve => {
+      confirmResolve = resolve;
+      openDialog(dlg);
+    });
+  }
+  function settleConfirm(result) {
+    const dlg = $('#confirm-dialog');
+    const resolve = confirmResolve;
+    confirmResolve = null;
+    if (dlg.open) dlg.close();
+    if (resolve) resolve(result);
+  }
+  function bindConfirm() {
+    const dlg = $('#confirm-dialog');
+    $('#confirm-ok').addEventListener('click', () => settleConfirm(true));
+    $('#confirm-cancel').addEventListener('click', () => settleConfirm(false));
+    dlg.addEventListener('close', () => {
+      const resolve = confirmResolve;
+      confirmResolve = null;
+      if (resolve) resolve(false);
+    });
+    dlg.addEventListener('click', e => { if (e.target === dlg) settleConfirm(false); });
+  }
+
+  /* ============================================================
+     Theme
+     ============================================================ */
+  function setTheme(theme, persist) {
+    const t = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+    const meta = document.getElementById('theme-color');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#0a1411' : '#f1f6f3');
+    const btn = $('#theme-btn');
+    if (btn) {
+      btn.innerHTML = icon(t === 'dark' ? 'sun' : 'moon');
+      btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      btn.setAttribute('title', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+    if (persist) { try { localStorage.setItem(TKEY, t); } catch (e) {} }
+  }
+  function initTheme() {
+    const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    let stored = null;
+    try { stored = localStorage.getItem(TKEY); } catch (e) {}
+    const preferred = stored === 'dark' || stored === 'light' ? stored : (mq && mq.matches ? 'dark' : 'light');
+    setTheme(preferred, false);
+    if (mq && mq.addEventListener) {
+      mq.addEventListener('change', e => {
+        let s = null;
+        try { s = localStorage.getItem(TKEY); } catch (err) {}
+        if (s !== 'dark' && s !== 'light') setTheme(e.matches ? 'dark' : 'light', false);
+      });
+    }
+  }
+
+  /* ============================================================
+     Goal dialog
+     ============================================================ */
+  function refreshGoalMoneyUI() {
+    const f = $('#goal-form').elements;
+    const on = !!f.isMoney.checked;
+    $('#goal-money').hidden = !on;
+    f.amount.disabled = !on;
+    f.amount.required = on;
+    f.every.disabled = !on;
+    const editing = state.goals.find(g => g.id === goalId);
+    $('#goal-preview').textContent = on ? plan(Number(f.amount.value), f.deadline.value, f.every.value, editing ? editing.added : undefined) : '';
+  }
+  function openGoalDialog(goal) {
+    goalId = goal ? goal.id : null;
+    const form = $('#goal-form');
+    form.reset();
+    const f = form.elements;
+    f.title.setCustomValidity('');
+    f.amount.setCustomValidity('');
+    f.deadline.min = goal ? '' : today();
+    if (goal) {
+      f.title.value = goal.title;
+      f.description.value = goal.description || '';
+      f.deadline.value = goal.deadline;
+      f.isMoney.checked = !!goal.isMoney;
+      f.amount.value = goal.isMoney ? (goal.amount || '') : '';
+      f.every.value = goal.every || 'month';
+    }
+    $('#goal-dialog-title').textContent = goal ? 'Edit goal' : 'New goal';
+    $('#goal-dialog-sub').textContent = goal ? 'Update the details. The original start date is kept.' : 'Give it a deadline — we’ll handle the countdown.';
+    refreshGoalMoneyUI();
+    openDialog($('#goal-dialog'));
+  }
+  function submitGoal(e) {
+    e.preventDefault();
+    const f = e.currentTarget.elements;
+    const titleInput = f.title;
+    const title = titleInput.value.trim();
+    if (!title) {
+      titleInput.setCustomValidity('Please enter a title for the goal.');
+      titleInput.reportValidity();
+      return;
+    }
+    titleInput.setCustomValidity('');
+    const deadline = f.deadline.value;
+    if (!validDate(deadline)) { toast('Please choose a valid deadline.', 'error'); return; }
+
+    const old = state.goals.find(g => g.id === goalId);
+    const base = old || { id: uid(), added: today(), saved: 0 };
+    const isMoney = !!f.isMoney.checked;
+    const next = {
+      ...base,
+      title,
+      description: f.description.value.slice(0, 1000),
+      deadline,
+      isMoney,
+      amount: isMoney ? Math.max(0, Number(f.amount.value) || 0) : 0,
+      every: DAYS[f.every.value] ? f.every.value : 'month',
+      saved: isMoney ? (Number(base.saved) || 0) : 0
+    };
+    const list = old ? state.goals.map(g => (g.id === goalId ? next : g)) : [...state.goals, next];
+    let cleaned;
+    try { cleaned = cleanGoals(list); } catch (err) { toast('That goal could not be saved — please check the title, deadline and amount.', 'error'); return; }
+    closeDialog($('#goal-dialog'));
+    commitGoals(cleaned, old ? 'Goal updated' : 'Goal added');
+  }
+
+  /* ============================================================
+     Mission dialog
+     ============================================================ */
+  function syncMissionModeUI() {
+    const f = $('#mission-form').elements;
+    const daily = f.mode.value === 'daily';
+    $('#mission-date-field').hidden = daily;
+    f.date.disabled = daily;
+    f.date.required = !daily;
+  }
+  function autoEstimate() {
+    const f = $('#mission-form').elements;
+    if (!f.start.value || !f.end.value) return;
+    const mins = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+    f.estimate.value = (mins(f.end.value) - mins(f.start.value) + 1440) % 1440;
+  }
+  function openMissionDialog(mission) {
+    missionId = mission ? mission.id : null;
+    const form = $('#mission-form');
+    form.reset();
+    const f = form.elements;
+    f.title.setCustomValidity('');
+    if (mission) {
+      f.title.value = mission.title;
+      f.description.value = mission.description || '';
+      $$('input[name="mode"]', form).forEach(r => { r.checked = r.value === mission.mode; });
+      f.date.value = mission.date || today();
+      f.start.value = mission.start || '';
+      f.end.value = mission.end || '';
+      f.due.value = mission.due || '';
+      f.estimate.value = mission.estimate || '';
+      f.status.value = mission.status;
+    } else {
+      f.date.value = today();
+    }
+    $('#mission-dialog-title').textContent = mission ? 'Edit mission' : 'New mission';
+    $('#mission-dialog-sub').textContent = mission ? 'Adjust the plan. Tracked time is kept.' : 'Plan a block of work, then start it and track your focus.';
+    syncMissionModeUI();
+    openDialog($('#mission-dialog'));
+  }
+  function submitMission(e) {
+    e.preventDefault();
+    const f = e.currentTarget.elements;
+    const titleInput = f.title;
+    const title = titleInput.value.trim();
+    if (!title) {
+      titleInput.setCustomValidity('Please enter a title for the mission.');
+      titleInput.reportValidity();
+      return;
+    }
+    titleInput.setCustomValidity('');
+    const daily = f.mode.value === 'daily';
+    const date = daily ? today() : f.date.value;
+    if (!validDate(date)) { toast('Please choose a valid date for this mission.', 'error'); return; }
+
+    const values = {
+      title,
+      description: f.description.value.slice(0, 1000),
+      mode: daily ? 'daily' : 'date',
+      date,
+      start: f.start.value || '',
+      end: f.end.value || '',
+      due: f.due.value || '',
+      estimate: f.estimate.value === '' ? 0 : Math.min(1440, Math.max(0, Number(f.estimate.value) || 0))
+    };
+    const old = state.missions.find(m => m.id === missionId);
+    let base;
+    if (old) base = current(old);
+    else {
+      try { base = cleanMissions([values])[0]; } catch (err) { toast('That mission could not be saved.', 'error'); return; }
+    }
+    const merged = setStatus({ ...base, ...values }, f.status.value);
+    const list = old ? state.missions.map(m => (m.id === missionId ? merged : m)) : [...state.missions, merged];
+    let cleaned;
+    try { cleaned = cleanMissions(list); } catch (err) { toast('That mission could not be saved.', 'error'); return; }
+    closeDialog($('#mission-dialog'));
+    commitMissions(cleaned, old ? 'Mission updated' : 'Mission created');
+  }
+
+  /* ============================================================
+     Log-a-saving dialog
+     ============================================================ */
+  function openSavingDialog(id) {
+    const g = state.goals.find(x => x.id === id);
+    if (!g || !g.isMoney) return;
+    savingGoalId = id;
+    const form = $('#saving-form');
+    form.reset();
+    form.elements.amount.setCustomValidity('');
+    $('#saving-sub').textContent = '“' + g.title + '”';
+    const remaining = Math.max(0, g.amount - g.saved);
+    $('#saving-info').innerHTML = icon('rupee') + '<span>Saved <strong>' + esc(rupees(g.saved)) + '</strong> of <strong>' + esc(rupees(g.amount)) + '</strong>' +
+      (remaining > 0 ? ' — ' + esc(rupees(remaining)) + ' to go' : ' — target reached') + '</span>';
+    openDialog($('#saving-dialog'));
+  }
+  function submitSaving(e) {
+    e.preventDefault();
+    const f = e.currentTarget.elements;
+    const amount = Number(f.amount.value);
+    if (!(amount > 0)) {
+      f.amount.setCustomValidity('Enter an amount greater than zero.');
+      f.amount.reportValidity();
+      return;
+    }
+    f.amount.setCustomValidity('');
+    const g = state.goals.find(x => x.id === savingGoalId);
+    closeDialog($('#saving-dialog'));
+    if (!g) return;
+    const next = { ...g, saved: (Number(g.saved) || 0) + amount };
+    commitGoals(state.goals.map(x => (x.id === g.id ? next : x)), rupees(amount) + ' added to “' + g.title + '”');
+  }
+
+  /* ============================================================
+     Details dialogs
+     ============================================================ */
+  function showGoal(g) {
+    const m = goalMetrics(g);
+    const tone = m.overdue ? 'danger' : m.soon ? 'warn' : '';
+    const rows = [
+      ['Deadline', fmtDate(g.deadline)],
+      ['Added', fmtDate(g.added)],
+      ['Days left', m.overdue ? 'Overdue by ' + plural(-m.left, 'day') : m.left === 0 ? 'Due today' : plural(m.left, 'day')],
+      ['Timeline', m.total + ' days total · ' + m.passed + ' passed']
+    ];
+    if (g.isMoney) {
+      rows.push(['Target', rupees(g.amount)]);
+      rows.push(['Saved so far', rupees(g.saved)]);
+      rows.push(['Still to save', g.saved >= g.amount ? 'Nothing — target reached' : rupees(g.amount - g.saved)]);
+    }
+    let html = '';
+    if (g.description) html += `<p class="view-desc">${esc(g.description)}</p>`;
+    html += `<div class="meter">
+        <div class="bar ${tone}" role="progressbar" aria-label="Time elapsed towards the deadline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${m.pct}"><span style="width:${m.pct}%"></span></div>
+        <div class="meter-meta"><span>${m.pct}% elapsed</span><span>${m.overdue ? 'Deadline passed' : 'Due ' + esc(fmtDate(g.deadline))}</span></div>
+      </div>`;
+    html += `<p class="note ${tone}">${icon(m.overdue ? 'alert' : 'bell')}<span>${esc(reminder(g))}</span></p>`;
+    if (g.isMoney) html += goalMoneyBlock(g);
+    html += `<div class="kv-list">${rows.map(r => kv(r[0], r[1])).join('')}</div>`;
+    $('#view-kind').textContent = 'Goal';
+    $('#view-title').textContent = g.title;
+    $('#view-body').innerHTML = html;
+    openDialog($('#view-dialog'));
+  }
+
+  function showMission(m0) {
+    const m = current(m0);
+    const overdue = isOverdue(m);
+    const rows = [
+      ['Schedule', m.mode === 'daily' ? 'Every day' : fmtDate(m.date)],
+      ['Status', (STATUS_LABEL[m.status] || m.status) + (overdue ? ' · overdue' : '')],
+      ['Start time', m.start || 'Not set'],
+      ['End time', m.end || 'Not set'],
+      ['Due time', m.due || 'Not set'],
+      ['Estimated', m.estimate ? m.estimate + ' min' : 'Not set'],
+      ['Time tracked', fmtDuration(spentMs(m))],
+      ['Reset', m.mode === 'daily' ? 'Every new day' : 'No']
+    ];
+    let html = '';
+    if (m.description) html += `<p class="view-desc">${esc(m.description)}</p>`;
+    html += `<div class="facts">
+        <span class="fact">${icon('calendar')}${esc(m.mode === 'daily' ? 'Every day' : fmtDate(m.date))}</span>
+        ${(m.start || m.end) ? `<span class="fact">${icon('clock')}${esc(timeRange(m))}</span>` : ''}
+        ${m.due ? `<span class="fact${overdue ? ' danger' : ''}">${icon('flag')}Due ${esc(m.due)}</span>` : ''}
+      </div>`;
+    html += `<div class="kv-list">${rows.map(r => kv(r[0], r[1])).join('')}</div>`;
+    $('#view-kind').textContent = 'Mission';
+    $('#view-title').textContent = m.title;
+    $('#view-body').innerHTML = html;
+    openDialog($('#view-dialog'));
+  }
+
+  /* ============================================================
+     Actions (delegated from any [data-action] button)
+     ============================================================ */
+  const findGoal = id => state.goals.find(g => g.id === id);
+  const findMission = id => state.missions.find(m => m.id === id);
+
+  const actions = {
+    'new-goal': () => openGoalDialog(null),
+    'new-mission': () => openMissionDialog(null),
+    'view-goal': id => { const g = findGoal(id); if (g) showGoal(g); },
+    'edit-goal': id => { const g = findGoal(id); if (g) openGoalDialog(g); },
+    'log-saving': id => openSavingDialog(id),
+    'delete-goal': async id => {
+      const g = findGoal(id);
+      if (!g) return;
+      const ok = await askConfirm({
+        title: 'Delete this goal?',
+        message: '“' + g.title + '” will be removed from this browser. This cannot be undone.',
+        confirmLabel: 'Delete goal'
+      });
+      if (ok) commitGoals(state.goals.filter(x => x.id !== id), 'Goal deleted');
+    },
+    'reset-goals': async () => {
+      const ok = await askConfirm({
+        title: 'Reset goals?',
+        message: 'All saved goals in this browser will be removed. Missions are not affected. This cannot be undone.',
+        confirmLabel: 'Reset goals'
+      });
+      if (ok) commitGoals([], 'Goals reset');
+    },
+    'clear-goal-search': () => { ui.gq = ''; $('#goal-search').value = ''; renderGoals(); },
+    'view-mission': id => { const m = findMission(id); if (m) showMission(m); },
+    'edit-mission': id => { const m = findMission(id); if (m) openMissionDialog(m); },
+    'delete-mission': async id => {
+      const m = findMission(id);
+      if (!m) return;
+      const ok = await askConfirm({
+        title: 'Delete this mission?',
+        message: '“' + m.title + '” and its tracked time will be removed from this browser. This cannot be undone.',
+        confirmLabel: 'Delete mission'
+      });
+      if (ok) commitMissions(state.missions.filter(x => x.id !== id), 'Mission deleted');
+    },
+    'mission-status': (id, btn) => {
+      const status = btn.dataset.status || 'pending';
+      if (!STATES.includes(status)) return;
+      const target = findMission(id);
+      if (!target) return;
+      const next = state.missions.map(m => (m.id === id ? setStatus(current(m), status) : m));
+      let cleaned;
+      try { cleaned = cleanMissions(next); } catch (err) { toast('That mission could not be updated.', 'error'); return; }
+      const msg = { started: 'Mission started', paused: 'Mission paused', completed: 'Mission completed', pending: 'Mission reopened' }[status] || 'Mission updated';
+      commitMissions(cleaned, msg);
+    },
+    'reset-missions': async () => {
+      const ok = await askConfirm({
+        title: 'Reset missions?',
+        message: 'All saved missions and their tracked time will be removed. Goals are not affected. This cannot be undone.',
+        confirmLabel: 'Reset missions'
+      });
+      if (ok) commitMissions([], 'Missions reset');
+    },
+    'clear-mission-filters': () => {
+      ui.mfilter = ''; ui.mq = '';
+      $('#mission-search').value = '';
+      syncMissionFilterChips();
+      renderMissionList();
+    },
+    'restore': () => $('#file-input').click()
+  };
+
+  /* ============================================================
+     Backup: download / restore / clear cache
+     ============================================================ */
+  function downloadBackup() {
+    if (state.goalDamaged || state.missionDamaged) {
+      toast('Some saved data could not be read. Restore a backup before downloading a new one.', 'error');
+      return;
+    }
+    const payload = {
+      app: 'Mission Simulator', version: 2, exportedAt: new Date().toISOString(),
+      goals: state.goals, missions: state.missions
+    };
+    let url;
+    try {
+      url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+    } catch (err) { toast('Could not create the backup file in this browser.', 'error'); return; }
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'mission-simulator-backup-' + today() + '.json';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+    toast('Backup downloaded');
+  }
+
+  async function restoreFromFile(file) {
+    let data;
+    try { data = JSON.parse(await file.text()); }
+    catch (err) { toast('Restore failed. Choose a .json backup downloaded from this app.', 'error'); return; }
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      toast('That file is not a Mission Simulator backup.', 'error');
+      return;
+    }
+    const hasGoals = Object.prototype.hasOwnProperty.call(data, 'goals') && data.goals != null;
+    const hasMissions = Object.prototype.hasOwnProperty.call(data, 'missions') && data.missions != null;
+    if (!hasGoals && !hasMissions) { toast('That file is not a Mission Simulator backup.', 'error'); return; }
+
+    let nextGoals = null, nextMissions = null;
+    try {
+      if (hasGoals) nextGoals = cleanGoals(data.goals);
+      if (hasMissions) nextMissions = cleanMissions(data.missions);
+    } catch (err) { toast('Restore failed. The backup file is damaged or not from this app.', 'error'); return; }
+
+    const parts = [];
+    if (nextGoals) parts.push(plural(nextGoals.length, 'goal'));
+    if (nextMissions) parts.push(plural(nextMissions.length, 'mission'));
+    const ok = await askConfirm({
+      title: 'Restore this backup?',
+      message: 'This replaces your current data with the backup (' + parts.join(' and ') + '). Anything not in the file will be removed.',
+      confirmLabel: 'Restore backup',
+      tone: 'safe'
+    });
+    if (!ok) return;
+
+    let saved = true;
+    if (nextGoals) saved = writeGoals(nextGoals) && saved;
+    if (nextMissions) saved = writeMissions(nextMissions) && saved;
+    renderAll();
+    if (saved) toast('Backup restored');
+    else toast('Backup loaded in this tab, but storage is full or blocked.', 'warn');
+  }
+
+  /* ============================================================
+     Event wiring
+     ============================================================ */
+  function closeCardMenus(refocus) {
+    $$('.menu[open]').forEach(d => {
+      d.removeAttribute('open');
+      if (refocus) {
+        const s = $('summary', d);
+        if (s) s.focus();
+      }
+    });
+  }
+  function setAppMenu(open) {
+    $('#appmenu').hidden = !open;
+    $('#menu-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function bind() {
+    /* tabs */
+    $$('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+    $('.tablist').addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const next = ui.tab === 'goals' ? 'missions' : 'goals';
+      setTab(next);
+      const btn = $('.tab[data-tab="' + next + '"]');
+      if (btn) btn.focus();
+    });
+
+    /* theme */
+    $('#theme-btn').addEventListener('click', () => {
+      setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);
+    });
+
+    /* backup menu */
+    $('#menu-btn').addEventListener('click', () => setAppMenu($('#appmenu').hidden));
+    $('#action-download').addEventListener('click', () => { setAppMenu(false); downloadBackup(); });
+    $('#action-restore').addEventListener('click', () => { setAppMenu(false); $('#file-input').click(); });
+    $('#action-clear').addEventListener('click', async () => {
+      setAppMenu(false);
+      const ok = await askConfirm({
+        title: 'Clear cache and reload?',
+        message: 'Cached files and session data are cleared. Your goals and missions stay saved in this browser.',
+        confirmLabel: 'Clear & reload',
+        tone: 'safe'
+      });
+      if (!ok) return;
+      try { sessionStorage.clear(); } catch (err) {}
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          for (const k of keys) await caches.delete(k);
+        }
+      } catch (err) {}
+      location.reload();
+    });
+    $('#file-input').addEventListener('change', async e => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (file) await restoreFromFile(file);
+    });
+
+    /* delegated clicks: popover, kebab menus, [data-close], [data-action] */
+    document.addEventListener('click', e => {
+      const t = e.target;
+      const closest = (t && t.closest) ? sel => t.closest(sel) : () => null;
+
+      if (!closest('#appmenu') && !closest('#menu-btn')) setAppMenu(false);
+      $$('.menu[open]').forEach(d => { if (!d.contains(t)) d.removeAttribute('open'); });
+
+      const closer = closest('[data-close]');
+      if (closer) {
+        const dlg = closer.closest('dialog');
+        if (dlg && dlg.open) dlg.close();
+        return;
+      }
+
+      const trigger = closest('[data-action]');
+      if (trigger) {
+        const fn = actions[trigger.dataset.action];
+        if (fn) {
+          closeCardMenus();
+          setAppMenu(false);
+          fn(trigger.dataset.id, trigger);
+        }
+      }
+    });
+
+    /* Escape closes transient menus */
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      setAppMenu(false);
+      closeCardMenus(true);
+    });
+
+    /* goals toolbar */
+    $('#add-goal').addEventListener('click', () => openGoalDialog(null));
+    const goalSearch = $('#goal-search');
+    const onGoalSearch = () => { ui.gq = goalSearch.value; renderGoals(); };
+    goalSearch.addEventListener('input', onGoalSearch);
+    goalSearch.addEventListener('search', onGoalSearch);
+    $('#goal-sort').addEventListener('change', e => { ui.gsort = e.target.value; renderGoals(); });
+
+    /* missions toolbar */
+    $('#add-mission').addEventListener('click', () => openMissionDialog(null));
+    const missionSearch = $('#mission-search');
+    const onMissionSearch = () => { ui.mq = missionSearch.value; renderMissionList(); };
+    missionSearch.addEventListener('input', onMissionSearch);
+    missionSearch.addEventListener('search', onMissionSearch);
+    $('#mission-filters').addEventListener('click', e => {
+      const chip = e.target.closest ? e.target.closest('[data-filter]') : null;
+      if (!chip) return;
+      ui.mfilter = chip.dataset.filter || '';
+      syncMissionFilterChips();
+      renderMissionList();
+      const again = $$('#mission-filters [data-filter]').find(c => (c.dataset.filter || '') === ui.mfilter);
+      if (again) {
+        try { again.focus({ preventScroll: true }); } catch (err) { again.focus(); }
+      }
+    });
+
+    /* goal form */
+    const goalForm = $('#goal-form');
+    goalForm.addEventListener('submit', submitGoal);
+    goalForm.addEventListener('input', e => {
+      if (e.target.name === 'title' || e.target.name === 'amount') e.target.setCustomValidity('');
+      refreshGoalMoneyUI();
+    });
+    goalForm.addEventListener('change', refreshGoalMoneyUI);
+
+    /* mission form */
+    const missionForm = $('#mission-form');
+    missionForm.addEventListener('submit', submitMission);
+    missionForm.addEventListener('input', e => {
+      if (e.target.name === 'title') e.target.setCustomValidity('');
+    });
+    missionForm.addEventListener('change', e => {
+      if (e.target.name === 'mode') syncMissionModeUI();
+      if (e.target.name === 'start' || e.target.name === 'end') autoEstimate();
+    });
+
+    /* saving form */
+    const savingForm = $('#saving-form');
+    savingForm.addEventListener('submit', submitSaving);
+    savingForm.addEventListener('input', e => {
+      if (e.target.name === 'amount') e.target.setCustomValidity('');
+    });
+
+    bindConfirm();
+
+    /* other tabs & returning to this tab */
+    window.addEventListener('storage', e => {
+      if (e.key === null || e.key === KEY || e.key === MKEY) {
+        lastDay = today();
+        loadGoals();
+        loadMissions();
+        renderAll();
+      }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) return;
+      lastDay = today();
+      if (!$$('.menu[open]').length) renderAll();
+    });
+  }
+
+  /* ============================================================
+     Clocks: live timers (1s) and a gentle refresh (30s)
+     ============================================================ */
+  function tick() {
+    if (today() !== lastDay) { lastDay = today(); renderAll(); return; }
+    const running = state.missions.filter(m => m.status === 'started');
+    if (!running.length) return;
+    $$('[data-live]').forEach(node => {
+      const m = running.find(x => x.id === node.dataset.live);
+      if (!m) return;
+      const txt = fmtDuration(spentMs(m), true);
+      if (node.textContent !== txt) node.textContent = txt;
+    });
+    const focus = $('#focus-stat');
+    if (focus) {
+      const txt = fmtDuration(focusMs());
+      if (focus.textContent !== txt) focus.textContent = txt;
+    }
+  }
+  function refresh() {
+    if (today() !== lastDay) { lastDay = today(); renderAll(); return; }
+    if ($$('.menu[open]').length) return;
+    renderHeader();
+    renderStats();
+    renderMissionList();
+  }
+
+  function boot() {
+    lastDay = today();
+    loadGoals();
+    loadMissions();
+    initTheme();
+    bind();
+    ui.tab = 'goals';
+    renderAll();
+    window.setInterval(tick, 1000);
+    window.setInterval(refresh, 30000);
+  }
+  boot();
 })();
 </script>
 </body>
